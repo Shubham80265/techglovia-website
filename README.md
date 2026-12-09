@@ -1,2 +1,2 @@
 # techglovia-website
-Official TechGlobia recruitment website
+Official Techglovia recruitment website.

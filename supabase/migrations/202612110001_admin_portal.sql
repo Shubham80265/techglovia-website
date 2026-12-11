@@ -1,0 +1,94 @@
+-- TechGlovia Admin Portal: job editor, per-device session registry and audit history.
+alter table public.jobs add column if not exists country text not null default 'Canada';
+alter table public.jobs add column if not exists requirements jsonb not null default '[]'::jsonb;
+alter table public.jobs add column if not exists skills jsonb not null default '[]'::jsonb;
+alter table public.jobs add column if not exists updated_at timestamptz not null default now();
+
+create table if not exists public.admin_sessions (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users(id) on delete cascade,
+  session_id text not null unique,
+  device text,
+  browser text,
+  os text,
+  user_agent text,
+  created_at timestamptz not null default now(),
+  last_seen_at timestamptz not null default now(),
+  revoked_at timestamptz,
+  revoked_by uuid references auth.users(id)
+);
+create index if not exists admin_sessions_user_id_idx on public.admin_sessions(user_id);
+create index if not exists admin_sessions_active_idx on public.admin_sessions(revoked_at) where revoked_at is null;
+
+create table if not exists public.admin_audit_events (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users(id) on delete cascade,
+  session_id text,
+  event_type text not null,
+  details jsonb not null default '{}'::jsonb,
+  created_at timestamptz not null default now()
+);
+create index if not exists admin_audit_events_created_idx on public.admin_audit_events(created_at desc);
+
+alter table public.admin_sessions enable row level security;
+alter table public.admin_audit_events enable row level security;
+
+-- A session is an administrator only while its own device-session record remains active.
+create or replace function public.is_techglovia_admin()
+returns boolean
+language sql stable security definer
+set search_path = public, auth
+set row_security = off
+as $$
+  select
+    coalesce((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin', false)
+    and exists (
+      select 1 from public.admin_sessions s
+      where s.user_id = auth.uid()
+        and s.session_id = auth.jwt() ->> 'session_id'
+        and s.revoked_at is null
+    );
+$$;
+
+drop policy if exists "Admins manage jobs" on public.jobs;
+create policy "Admins manage jobs" on public.jobs for all
+  using (public.is_techglovia_admin()) with check (public.is_techglovia_admin());
+
+drop policy if exists "Admin registers own device session" on public.admin_sessions;
+create policy "Admin registers own device session" on public.admin_sessions
+  for insert to authenticated
+  with check (
+    user_id = auth.uid()
+    and session_id = auth.jwt() ->> 'session_id'
+    and coalesce((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin', false)
+  );
+drop policy if exists "Admin reads own session or all sessions" on public.admin_sessions;
+create policy "Admin reads own session or all sessions" on public.admin_sessions
+  for select to authenticated
+  using (user_id = auth.uid() or public.is_techglovia_admin());
+drop policy if exists "Admin updates sessions" on public.admin_sessions;
+create policy "Admin updates sessions" on public.admin_sessions
+  for update to authenticated
+  using (
+    public.is_techglovia_admin()
+    or (user_id = auth.uid() and session_id = auth.jwt() ->> 'session_id' and revoked_at is null)
+  )
+  with check (
+    public.is_techglovia_admin()
+    or (user_id = auth.uid() and session_id = auth.jwt() ->> 'session_id')
+  );
+
+drop policy if exists "Admin writes own audit events" on public.admin_audit_events;
+create policy "Admin writes own audit events" on public.admin_audit_events
+  for insert to authenticated
+  with check (
+    user_id = auth.uid()
+    and session_id = auth.jwt() ->> 'session_id'
+    and public.is_techglovia_admin()
+  );
+drop policy if exists "Admin reads audit events" on public.admin_audit_events;
+create policy "Admin reads audit events" on public.admin_audit_events
+  for select to authenticated using (public.is_techglovia_admin());
+
+-- Important: create the first administrator in Supabase Auth, then set app_metadata.role = 'admin'.
+-- Never expose the Supabase service_role key in frontend code.

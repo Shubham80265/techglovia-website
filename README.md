@@ -18,6 +18,9 @@ npm run build
 npm run preview
 ```
 
+## Cloudflare Workers configuration
+The repository includes `wrangler.jsonc` for the `techglovia-website` Worker. Vite builds the site into `dist`, which Wrangler serves as Workers Static Assets. The `previews` block is required by the configured Cloudflare preview build command.
+
 ## Vercel configuration
 The Vercel project is connected to this repository. Set the project root to the directory containing this `package.json`, use `npm run build`, and publish `dist`.
 

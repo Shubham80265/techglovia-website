@@ -2,7 +2,9 @@ import React from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App.jsx';
 import AdminPortal from './AdminPortal.jsx';
+import CandidatePortal from './CandidatePortal.jsx';
 import './styles.css';
 
-const Root = (window.location.pathname === '/admin' || window.location.pathname === '/admin/') ? AdminPortal : App;
+const path = window.location.pathname.replace(/\\/+$/, '') || '/';
+const Root = path === '/admin' ? AdminPortal : path === '/candidate-portal' ? CandidatePortal : App;
 createRoot(document.getElementById('root')).render(<React.StrictMode><Root /></React.StrictMode>);

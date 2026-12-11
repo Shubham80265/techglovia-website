@@ -60,14 +60,13 @@ export default function AdminPortal() {
 
   useEffect(()=>{
     if (!supabase) { setAuthLoading(false); setMessage('Supabase is not configured. Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in Vercel.'); return; }
-    let alive=true;
-    supabase.auth.getSession().then(({data})=>{ if(alive && data.session) registerSession(data.session); if(alive) setAuthLoading(false); });
     const {data:{subscription}}=supabase.auth.onAuthStateChange((event,s)=>{
+      setAuthLoading(false);
       if(event==='PASSWORD_RECOVERY') setResetMode(true);
       if(s && ['SIGNED_IN','TOKEN_REFRESHED','INITIAL_SESSION','PASSWORD_RECOVERY'].includes(event)) setTimeout(()=>registerSession(s),0);
       if(!s && event==='SIGNED_OUT'){setUser(null);setSessionId('');}
     });
-    return ()=>{alive=false;subscription.unsubscribe();};
+    return ()=>subscription.unsubscribe();
   },[registerSession]);
 
   const loadJobs=useCallback(async()=>{
@@ -96,9 +95,8 @@ export default function AdminPortal() {
 
   async function signIn(e){
     e.preventDefault();setBusy(true);setMessage('');
-    const {data,error}=await supabase.auth.signInWithPassword({email:loginId.trim(),password});
+    const {error}=await supabase.auth.signInWithPassword({email:loginId.trim(),password});
     if(error) setMessage(error.message);
-    else if(data.session) await registerSession(data.session);
     setBusy(false);
   }
   async function sendReset(e){
@@ -111,7 +109,7 @@ export default function AdminPortal() {
     e.preventDefault();if(newPassword.length<12){setMessage('Use at least 12 characters for the new password.');return;}
     setBusy(true);const {error}=await supabase.auth.updateUser({password:newPassword});
     setMessage(error?'Password update failed: '+error.message:'Password updated. You can continue to the admin portal.');
-    if(!error){setResetMode(false);setForgot(false);setNewPassword('');}
+    if(!error){await audit('password_reset_completed');setResetMode(false);setForgot(false);setNewPassword('');}
     setBusy(false);
   }
   async function signOut(){

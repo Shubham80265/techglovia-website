@@ -183,3 +183,194 @@ body{background:#f7f9ff;color:var(--tg-ink);font-family:'DM Sans',Inter,system-u
 .candidate-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.candidate-upload{grid-column:1/-1}
 .candidate-upload input{padding:10px;background:#f7f9fd}.candidate-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
 @media(max-width:720px){.jobs-toolbar{grid-template-columns:1fr 1fr}.jobs-toolbar input{grid-column:1/-1}.candidate-fields{grid-template-columns:1fr}.candidate-session{align-items:flex-start;flex-direction:column}}
+
+
+/* TechGlovia — dark candidate-first visual system */
+:root{
+  color-scheme:dark;
+  --tg-bg:#101512;--tg-panel:#171f1a;--tg-panel-2:#1d2821;
+  --tg-lime:#c8f36a;--tg-text:#f3f5ef;--tg-muted:#a6b0a8;
+  --tg-border:#303b33;--tg-line:rgba(206,226,205,.13);
+}
+html{background:var(--tg-bg);scroll-behavior:smooth}
+body{background:var(--tg-bg);color:var(--tg-text)}
+.header{height:82px;background:rgba(16,21,18,.92);border-bottom:1px solid var(--tg-line);box-shadow:0 12px 38px rgba(0,0,0,.22);backdrop-filter:blur(22px)}
+.brand-logo{background:transparent;box-shadow:none;filter:brightness(0) invert(1)}
+.nav-link{color:#b9c2ba}
+.nav-link:hover,.nav-link.selected{color:var(--tg-lime)}
+.nav-link:after{background:var(--tg-lime)}
+.nav-cta,.primary{background:var(--tg-lime);color:#111710;box-shadow:0 8px 24px rgba(200,243,106,.12)}
+.nav-cta:hover,.primary:hover{background:#d8ff83;color:#101510;box-shadow:0 12px 32px rgba(200,243,106,.2)}
+.hero{min-height:590px;padding:112px 0 92px;background:radial-gradient(ellipse at 78% 22%,rgba(200,243,106,.12),transparent 30%),radial-gradient(ellipse at 16% 82%,rgba(91,139,103,.15),transparent 34%),linear-gradient(115deg,#101512 0%,#121b15 54%,#18251b 100%);isolation:isolate}
+.hero:before{background:radial-gradient(ellipse at 72% 28%,rgba(200,243,106,.15),transparent 32%),radial-gradient(ellipse at 25% 75%,rgba(91,139,103,.13),transparent 34%);filter:blur(38px);animation:tgAurora 20s ease-in-out infinite alternate}
+.hero:after{color:transparent;-webkit-text-stroke:1px rgba(200,243,106,.08);opacity:.8}
+.hero-watermark{opacity:.13;filter:saturate(.65)}
+.hero h1{color:var(--tg-text);font-size:clamp(49px,6vw,78px);letter-spacing:-.06em;line-height:1.02;text-shadow:none}
+.hero h1 em{background:linear-gradient(100deg,#c8f36a,#e7ffb5 55%,#9bcf7b);background-size:180% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:tgTextGlow 10s linear infinite}
+.hero .eyebrow,.page-hero .eyebrow{color:var(--tg-lime)}
+.hero .eyebrow span{background:var(--tg-lime)}
+.hero-lead{color:#b7c1b8;max-width:560px;line-height:1.85}
+.hero .secondary{color:var(--tg-text);background:rgba(255,255,255,.045);border:1px solid rgba(220,235,215,.25)}
+.hero .secondary:hover{background:rgba(255,255,255,.09);border-color:var(--tg-lime)}
+.hero .primary{box-shadow:0 12px 32px rgba(200,243,106,.16)}
+.proof-icon{background:rgba(200,243,106,.1);border:1px solid rgba(200,243,106,.24);color:var(--tg-lime)}
+.hero-proof b{color:var(--tg-text)}
+.hero-proof small{color:var(--tg-muted)}
+.hero-square,.hero-shape.one{background:rgba(200,243,106,.07);border:1px solid rgba(200,243,106,.16)}
+.main-card{background:#1b251e;border:1px solid rgba(220,239,215,.18);box-shadow:0 36px 100px rgba(0,0,0,.42)}
+.visual-top{border-color:rgba(220,239,215,.12)}
+.visual-top label,.visual-footer{color:#a8b5a9}
+.visual-dot{background:#60705f}
+.visual-illustration{background:radial-gradient(circle at 50% 50%,#29392d,#1b2820 68%,#17211a)}
+.orbit{border-color:rgba(200,243,106,.23)}
+.person-a .head{background:#d3a47d}.person-a .body{background:#526c56}
+.person-b .head{background:#a97858}.person-b .body{background:#7a9d69}
+.connection{background:#c8f36a;color:#172015;box-shadow:0 10px 35px rgba(200,243,106,.2)}
+.float-tag,.float-stat{background:rgba(30,43,33,.94);border:1px solid rgba(220,239,215,.16);color:#e8eee4;box-shadow:0 14px 36px rgba(0,0,0,.28);backdrop-filter:blur(16px)}
+.float-tag svg{color:var(--tg-lime)}
+.float-stat strong{color:var(--tg-lime);background:none;-webkit-text-fill-color:var(--tg-lime)}
+.float-stat small{color:#aab6aa}
+.trust-strip{background:#141b16;border-color:var(--tg-line)}
+.trust-inner>span{color:#8e9a90}
+.trust-inner b{color:#dce4da}
+.trust-inner svg{color:var(--tg-lime)}
+.section{background:#101512;color:var(--tg-text);border-top:1px solid rgba(220,239,215,.045)}
+.section-heading h2{color:var(--tg-text)}
+.section-heading p,.page-hero p{color:#a6b1a7}
+.section-heading h2 em,.cta-inner h2 em{background:linear-gradient(100deg,#c8f36a,#e8ffbd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.service-card,.job-card,.contact-card,.form-card,.privacy-content{background:linear-gradient(145deg,#19221c,#151d18);border:1px solid var(--tg-border);box-shadow:0 16px 42px rgba(0,0,0,.18);color:var(--tg-text)}
+.service-card:hover,.job-card:hover,.contact-card:hover{border-color:rgba(200,243,106,.45);box-shadow:0 22px 58px rgba(0,0,0,.3)}
+.service-icon{background:rgba(200,243,106,.1);color:var(--tg-lime)}
+.service-card h3,.job-card h3,.job-subheading{color:#eff4e9}
+.service-card p,.job-desc,.job-points,.job-skills p,.jobs-contact-note{color:#a6b1a7}
+.job-category,.jobs-contact-note a,.privacy-content a{color:var(--tg-lime)}
+.job-card{background:linear-gradient(145deg,#1a241d,#151d18)}
+.job-meta,.contact-card span{color:#a6b1a7}
+.job-skills b{color:#d8f59c}
+.jobs-toolbar input,.jobs-toolbar select,.field input,.field select,.field textarea{
+  background:#101713;color:#edf3e9;border:1px solid #3b493d;border-radius:9px
+}
+.jobs-toolbar input::placeholder,.field input::placeholder,.field textarea::placeholder{color:#849187}
+.jobs-toolbar input:focus,.jobs-toolbar select:focus,.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--tg-lime);box-shadow:0 0 0 3px rgba(200,243,106,.12)}
+.jobs-toolbar select option,.field select option{background:#172019;color:#f3f5ef}
+.field{color:#d9e2d8}
+.upload-box{background:#111a14;border:1px dashed #657b5c;color:#bdc9bc}
+.upload-box svg{color:var(--tg-lime)}
+.consent{color:#a9b4aa}
+.consent input{accent-color:var(--tg-lime)}
+.form-note{color:#89968b}
+.notice{background:#1b3021;color:#d5f4c1;border:1px solid #38583a;border-radius:9px}
+.empty-state{background:#18221b;color:var(--tg-lime)}
+.empty-state h3{color:#eff5e9}.empty-state p{color:#a6b1a7}
+.cta-band{background:radial-gradient(ellipse at 82% 0%,rgba(200,243,106,.13),transparent 34%),linear-gradient(115deg,#18221b,#111813 68%,#1b2a1d);border-top:1px solid var(--tg-line);border-bottom:1px solid var(--tg-line)}
+.cta-inner h2{color:#f3f5ef}.cta-inner p{color:#b0bbb0}
+.white{background:var(--tg-lime);color:#111710}.outline-light{border-color:#687768;color:#eff5e9}
+.page-hero{background:radial-gradient(ellipse at 85% 20%,rgba(200,243,106,.13),transparent 34%),linear-gradient(115deg,#111813,#1a281d 70%,#17231a)}
+.page-hero h1{color:#f4f6f0}
+.about-panel{background:#19231c;color:#f1f5ed;border:1px solid var(--tg-border)}
+.about-panel p{color:#aab6aa}.about-panel.navy{background:#202d22;border-color:#3b4b37}
+.contact-card a,.contact-card b{color:#edf4e9}
+.privacy-content h3{color:#eaf2e7}.privacy-content p{color:#a6b1a7}
+.footer{background:linear-gradient(115deg,#0b100d,#121b14 70%,#17241a);border-top:1px solid var(--tg-line)}
+.footer-main>div:first-child p{color:#a5b0a6}
+.footer h4{color:#f1f5ed}.footer-main>div>button:not(.brand){color:#b6c1b6}
+.footer-main>div>button:hover{color:var(--tg-lime)}
+.footer-bottom{border-color:var(--tg-line);color:#849187}
+.footer-contact a,.footer-contact span{color:#b7c3b6}
+.footer-admin-link{border-color:#465644;color:#d8e4d5}
+.nav-cta:focus-visible,.btn:focus-visible,.nav-link:focus-visible,.menu-btn:focus-visible,.field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible{outline:2px solid var(--tg-lime);outline-offset:3px}
+.page-enter{animation:pageIn .7s cubic-bezier(.2,.75,.25,1) both}
+.service-card,.job-card,.contact-card{transition:transform .4s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s}
+@keyframes tgGridDrift{from{background-position:0 0,0 0}to{background-position:54px 54px,-54px -54px}}
+@media(max-width:700px){
+ .header{background:rgba(16,21,18,.97)}
+ .nav{background:#151e17;border-top:1px solid var(--tg-line);box-shadow:0 18px 35px rgba(0,0,0,.3)}
+ .nav-link{color:#d2ddd0}.nav-link:hover,.nav-link.selected{color:var(--tg-lime)}
+ .hero{padding:70px 0 46px;min-height:0}
+ .hero-watermark{opacity:.08}
+ .hero h1{font-size:clamp(42px,11vw,57px)}
+ .main-card{transform:none;animation:floatSmall 8s ease-in-out infinite}
+ .section{padding:64px 0}
+ .form-card{padding:24px 17px}
+ .job-card{align-items:flex-start}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero,.hero:before,.hero h1 em,.hero-watermark,.hero:after,.main-card,.float-stat,.orbit,.connection,.page-hero,.cta-band{animation:none!important}
+ *,*:before,*:after{scroll-behavior:auto!important;transition-duration:.01ms!important}
+}
+
+
+/* Brand visibility + richer electric colour system */
+.header{background:rgba(7,12,30,.94);border-bottom:1px solid rgba(118,154,255,.22)}
+.brand{min-width:0;gap:12px}
+.brand-logo{width:236px;height:54px;max-height:54px;object-fit:contain;object-position:left center;display:block;filter:none!important;background:#fff!important;border:1px solid rgba(255,255,255,.8);border-radius:9px;padding:3px 9px;box-shadow:0 5px 22px rgba(0,0,0,.25)!important}
+.brand-tagline{display:none}
+.hero{background:radial-gradient(ellipse at 12% 18%,rgba(64,91,255,.28),transparent 32%),radial-gradient(ellipse at 83% 22%,rgba(0,221,244,.22),transparent 31%),radial-gradient(ellipse at 66% 88%,rgba(169,72,255,.20),transparent 36%),linear-gradient(118deg,#070d22 0%,#101a45 48%,#092c49 100%);background-size:150% 150%;animation:tgGradient 22s ease-in-out infinite}
+.hero:before{inset:-30%;background:radial-gradient(ellipse at 25% 42%,rgba(78,103,255,.34),transparent 33%),radial-gradient(ellipse at 76% 28%,rgba(0,229,245,.25),transparent 32%),radial-gradient(ellipse at 57% 86%,rgba(173,80,255,.23),transparent 35%);filter:blur(42px);animation:tgAurora 18s ease-in-out infinite alternate}
+.hero:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(155,181,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(155,181,255,.045) 1px,transparent 1px);background-size:58px 58px;mask-image:linear-gradient(to bottom,rgba(0,0,0,.7),transparent 88%);animation:tgGridDrift 28s linear infinite}
+.hero-grid{position:relative;z-index:1}
+.hero h1 em,.section-heading h2 em,.cta-inner h2 em{background:linear-gradient(100deg,#52e5ff 0%,#8e9bff 48%,#d59bff 100%);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:tgTextGlow 9s linear infinite}
+.hero .eyebrow,.page-hero .eyebrow{color:#78eaff}
+.hero .eyebrow span{background:linear-gradient(90deg,#55e7ff,#a58bff)}
+.primary,.nav-cta,.white{background:linear-gradient(105deg,#62e8f4,#8c9cff 58%,#b98bff);color:#071329;box-shadow:0 9px 30px rgba(91,173,255,.22)}
+.primary:hover,.nav-cta:hover,.white:hover{background:linear-gradient(105deg,#a0f5ff,#b4bdff 58%,#dfb7ff);transform:translateY(-2px);box-shadow:0 14px 36px rgba(91,173,255,.32)}
+.hero .secondary{border-color:rgba(133,190,255,.38);background:rgba(255,255,255,.055)}
+.proof-icon,.service-icon{background:linear-gradient(135deg,rgba(0,220,245,.15),rgba(159,111,255,.18));border-color:rgba(113,209,255,.3);color:#72eaff}
+.connection{background:linear-gradient(135deg,#60e8f5,#9d91ff);color:#071329;box-shadow:0 12px 40px rgba(72,194,255,.32)}
+.orbit{border-color:rgba(110,194,255,.34)}
+.float-tag svg,.trust-inner svg{color:#70eaff}
+.float-stat strong{color:#78eaff;-webkit-text-fill-color:#78eaff}
+.trust-strip{background:#0b1430;border-color:rgba(134,166,255,.16)}
+.section{background:radial-gradient(ellipse at 92% 16%,rgba(63,92,255,.09),transparent 30%),radial-gradient(ellipse at 5% 85%,rgba(0,210,230,.07),transparent 27%),#0a1023}
+.service-card,.job-card,.contact-card,.form-card,.privacy-content{background:linear-gradient(145deg,rgba(24,35,72,.94),rgba(13,23,48,.98));border-color:rgba(130,159,255,.2)}
+.service-card:hover,.job-card:hover,.contact-card:hover{border-color:rgba(89,221,255,.62);box-shadow:0 22px 58px rgba(21,105,220,.16);transform:translateY(-6px)}
+.service-icon{border:1px solid rgba(112,210,255,.2)}
+.job-category,.jobs-contact-note a,.privacy-content a{color:#73eaff}
+.job-skills b{color:#c6b2ff}
+.jobs-toolbar input,.jobs-toolbar select,.field input,.field select,.field textarea{border-color:rgba(133,164,255,.27)}
+.jobs-toolbar input:focus,.jobs-toolbar select:focus,.field input:focus,.field select:focus,.field textarea:focus{border-color:#69e8f5;box-shadow:0 0 0 3px rgba(105,232,245,.13)}
+.cta-band{background:radial-gradient(ellipse at 78% 0%,rgba(0,220,245,.22),transparent 34%),radial-gradient(ellipse at 12% 100%,rgba(152,94,255,.2),transparent 38%),linear-gradient(115deg,#101a43,#102d52 70%,#123d59)}
+.page-hero{background:radial-gradient(ellipse at 85% 15%,rgba(0,220,245,.2),transparent 32%),radial-gradient(ellipse at 18% 90%,rgba(129,89,255,.22),transparent 35%),linear-gradient(115deg,#080f29,#17265a 65%,#0a3a56)}
+.page-hero:before{background:radial-gradient(ellipse at 75% 25%,rgba(0,213,232,.22),transparent 30%),radial-gradient(ellipse at 25% 65%,rgba(115,100,255,.27),transparent 34%);animation:tgAurora 17s ease-in-out infinite alternate}
+.about-panel{background:linear-gradient(145deg,#18234a,#111d3c);border-color:rgba(130,159,255,.22)}
+.about-panel.navy{background:linear-gradient(145deg,#123c5b,#22204f)}
+.footer{background:radial-gradient(ellipse at 80% 0%,rgba(0,205,230,.12),transparent 32%),linear-gradient(115deg,#060b1b,#101b3b 68%,#092b3d)}
+.nav-link,.nav-cta,.btn,.service-card,.job-card,.contact-card,.brand-logo{transition:all .32s cubic-bezier(.2,.75,.25,1)}
+.nav-link:hover{transform:translateY(-2px)}
+.page-enter{animation:pageIn .72s cubic-bezier(.2,.75,.25,1) both}
+@media(max-width:900px){.brand-logo{width:205px;height:48px}}
+@media(max-width:700px){.brand-logo{width:174px;height:43px;padding:2px 6px}.header{background:rgba(7,12,30,.97)}.hero:after{background-size:38px 38px}.nav{background:#0c1634;border-color:rgba(118,154,255,.2)}}
+@media(max-width:390px){.brand-logo{width:150px;height:39px}}
+@media(prefers-reduced-motion:reduce){.hero,.hero:before,.hero:after,.page-hero,.page-hero:before,.hero h1 em{animation:none!important}}
+
+
+/* Single source of truth: use the supplied TechGlovia brand artwork everywhere */
+.brand-logo{
+  display:block!important;
+  width:210px!important;
+  height:auto!important;
+  max-height:68px!important;
+  object-fit:contain!important;
+  object-position:left center!important;
+  background:#fff!important;
+  padding:3px!important;
+  border:0!important;
+  border-radius:5px!important;
+  box-shadow:0 3px 16px rgba(0,0,0,.18)!important;
+  filter:none!important;
+}
+.brand-tagline{display:none!important}
+.footer-brand .brand-logo{
+  width:225px!important;
+  max-height:74px!important;
+}
+@media(max-width:900px){
+  .brand-logo{width:190px!important;max-height:62px!important}
+}
+@media(max-width:700px){
+  .brand-logo{width:158px!important;max-height:53px!important}
+  .footer-brand .brand-logo{width:190px!important;max-height:63px!important}
+}
+@media(max-width:390px){
+  .brand-logo{width:145px!important;max-height:48px!important}
+}

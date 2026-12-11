@@ -48,31 +48,41 @@ alter table public.candidates enable row level security;
 alter table public.employer_enquiries enable row level security;
 
 -- Public visitors can see active job listings only.
+drop policy if exists "Anyone can read active jobs" on public.jobs;
 create policy "Anyone can read active jobs" on public.jobs for select using (is_active = true);
 -- Admins are identified by app_metadata.role = 'admin'. Set this securely from Supabase Auth dashboard/server.
 create or replace function public.is_techglovia_admin()
 returns boolean language sql stable as $$
   select coalesce((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin', false);
 $$;
+drop policy if exists "Admins manage jobs" on public.jobs;
 create policy "Admins manage jobs" on public.jobs for all using (public.is_techglovia_admin()) with check (public.is_techglovia_admin());
 
 -- A candidate can read their own profile; admins can review profiles.
+drop policy if exists "Candidates read own profile" on public.candidates;
 create policy "Candidates read own profile" on public.candidates for select using (auth.uid() = user_id or public.is_techglovia_admin());
+drop policy if exists "Candidates insert own profile" on public.candidates;
 create policy "Candidates insert own profile" on public.candidates for insert with check (auth.uid() = user_id);
+drop policy if exists "Candidates update own profile" on public.candidates;
 create policy "Candidates update own profile" on public.candidates for update using (auth.uid() = user_id or public.is_techglovia_admin()) with check (auth.uid() = user_id or public.is_techglovia_admin());
 
 -- Employer enquiries are insert-only for the public; admins can review them.
+drop policy if exists "Public can submit employer enquiries" on public.employer_enquiries;
 create policy "Public can submit employer enquiries" on public.employer_enquiries for insert with check (true);
+drop policy if exists "Admins review employer enquiries" on public.employer_enquiries;
 create policy "Admins review employer enquiries" on public.employer_enquiries for select using (public.is_techglovia_admin());
 
 -- Private resume bucket. Each candidate uploads only inside their own user-id folder.
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('candidate-resumes', 'candidate-resumes', false, 5242880, array['application/pdf','application/msword','application/vnd.openxmlformats-officedocument.wordprocessingml.document'])
 on conflict (id) do nothing;
+drop policy if exists "Candidate uploads own resume" on storage.objects;
 create policy "Candidate uploads own resume" on storage.objects for insert to authenticated
 with check (bucket_id = 'candidate-resumes' and (storage.foldername(name))[1] = auth.uid()::text);
+drop policy if exists "Candidate reads own resume or admin reads" on storage.objects;
 create policy "Candidate reads own resume or admin reads" on storage.objects for select to authenticated
 using (bucket_id = 'candidate-resumes' and ((storage.foldername(name))[1] = auth.uid()::text or public.is_techglovia_admin()));
+drop policy if exists "Candidate updates own resume" on storage.objects;
 create policy "Candidate updates own resume" on storage.objects for update to authenticated
 using (bucket_id = 'candidate-resumes' and (storage.foldername(name))[1] = auth.uid()::text)
 with check (bucket_id = 'candidate-resumes' and (storage.foldername(name))[1] = auth.uid()::text);

@@ -30,7 +30,7 @@ Never place a Supabase service-role key in frontend code or Vercel variables pre
 ## Main features
 - Responsive branded public website and recruitment service information
 - Job listings loaded from Supabase with text, category and market filters
-- Candidate registration with user-chosen password, email verification redirect and private resume upload
+- Public candidate application form with no account or password required; resumes are stored privately for administrator review
 - Candidate self-service portal at `/candidate-portal` for profile updates, password recovery and resume access
 - Employer hiring enquiry form
 - Admin portal at `/admin` for job management, candidate review, employer enquiries, device sessions, security activity and administrator invitations/revocation

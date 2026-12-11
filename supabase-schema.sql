@@ -175,3 +175,27 @@ create policy "Admin reads audit events" on public.admin_audit_events
 
 -- Important: create the first administrator in Supabase Auth, then set app_metadata.role = 'admin'.
 -- Never expose the Supabase service_role key in frontend code.
+
+-- Make the site's original featured listings manageable from the portal.
+alter table public.jobs add column if not exists source_key text;
+create unique index if not exists jobs_source_key_unique on public.jobs(source_key) where source_key is not null;
+
+insert into public.jobs (source_key,title,category,location,country,employment_type,description,requirements,skills,is_active)
+values
+('featured-senior-java-developer-canada','Senior Java Developer','IT','Canada','Canada','Employment type to be confirmed',
+'We are seeking a highly skilled Senior Java Developer to join our growing recruitment network. You will design, develop, and lead innovative solutions using modern Java technologies, while leveraging AI tools to build scalable and high-performance applications.',
+'["6+ years of professional software engineering experience","3+ years of hands-on full-stack development","Experience building scalable, customer-facing applications","Strong leadership and mentorship skills","Passion for innovation and continuous learning"]'::jsonb,
+'[["Backend","Core Java, Spring Boot, Microservices"],["Databases","SQL Server, PostgreSQL, Oracle, MongoDB"],["Frontend","JavaScript, TypeScript, React / Angular (plus)"],["DevOps & Cloud","Docker, Kubernetes, AWS / Azure / GCP"],["AI/ML Tools","GitHub Copilot, Devin, Claude Code, Cursor (plus)"],["Other","GitHub, Performance Tuning, Strong Problem-Solving"]]'::jsonb,true),
+('featured-data-engineer-toronto','Data Engineer','IT','Toronto, Ontario, Canada','Canada','Full-Time',
+'Join the Safety and Customer Care team supporting large-scale human and AI interactions. You will own data modeling and pipelines that power associate and AI agent platforms, ensuring reliable data, accurate reporting, and actionable business insights.',
+'["Bachelor’s degree in Computer Science, Engineering, Mathematics, Statistics, or a related field","4+ years of experience in data engineering, ideally with large-scale distributed systems","Strong skills in Spark, Python, and SQL performance tuning","Experience with AWS, Hadoop/S3, Hive, Presto, and Airflow","Understanding of ETL, workflow orchestration, and data warehousing","Collaborative mindset and strong problem-solving skills"]'::jsonb,
+'[["Data Engineering","Data modeling, scalable pipelines"],["Programming","Python, SQL, Spark"],["Cloud & Data","AWS, Hadoop/S3, Hive, Presto"],["Orchestration","Airflow, ETL, data warehousing"]]'::jsonb,true),
+('featured-devops-engineer-canada','DevOps Engineer','IT','Canada','Canada','Full-Time',
+'We are looking for a skilled DevOps Engineer to manage continuous integration and continuous delivery processes for cloud-native and traditional IT applications. You will support deployment automation, release management, infrastructure administration, and reliable production releases.',
+'["Bachelor’s degree in an engineering discipline","8+ years of overall IT experience and at least 4 years working with CI/CD pipelines","Experience with IBM UrbanCode Deploy, Subversion, CloudBees, Jenkins, Bitbucket (Git), and Nexus","Knowledge of release and change management processes","Familiarity with Scrum and Agile methodologies","Strong troubleshooting, automation, and communication skills"]'::jsonb,
+'[["CI/CD","Jenkins, CloudBees, IBM UrbanCode Deploy"],["Source Control","Git, Bitbucket, Subversion"],["Build & Release","Maven, Gradle, Nexus"],["Methods","Agile, Scrum, release management"]]'::jsonb,true),
+('featured-qa-analyst-toronto','QA Analyst','IT','Toronto, Ontario, Canada','Canada','Employment type to be confirmed',
+'Help ensure the quality, reliability, and performance of software applications. You will work closely with development and product teams, combining manual testing, automation, API validation, and AI-assisted QA practices.',
+'["Bachelor’s degree in Computer Science, Engineering, or a related field, or equivalent experience","4+ years of experience in software quality assurance","Knowledge of functional, integration, regression, and UAT testing","Experience with SQL, REST/SOAP APIs, and test automation using Playwright","Familiarity with Jira, TestRail, Bitbucket, CI/CD, and Agile methodologies","Excellent communication and problem-solving skills"]'::jsonb,
+'[["Testing","Functional, integration, regression, UAT"],["Automation","Playwright, test frameworks"],["API & Data","REST, SOAP, SQL"],["Tools","Jira, TestRail, Bitbucket, Octopus"]]'::jsonb,true)
+on conflict (source_key) where source_key is not null do nothing;

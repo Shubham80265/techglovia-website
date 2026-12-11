@@ -129,7 +129,7 @@ function App() {
     return (!q || searchable.includes(q)) && (jobCategory === 'All' || job.category === jobCategory) && (jobCountry === 'All' || (job.country || 'Canada') === jobCountry);
   }).sort((a,b) => jobSort === 'title' ? a.title.localeCompare(b.title) : new Date(b.created_at || 0) - new Date(a.created_at || 0));
   return <>
-    <header className="header"><div className="container nav-wrap"><button className="brand" onClick={()=>go('home')} aria-label="TechGlovia home"><img className="brand-logo" src="/techglovia-brand.webp" alt="TechGlovia" /><span className="brand-tagline">GLOBAL TALENT. FUTURE-READY TEAMS.</span></button>
+    <header className="header"><div className="container nav-wrap"><button className="brand" onClick={()=>go('home')} aria-label="TechGlovia home"><img className="brand-logo" src="/techglovia-global-logo.svg" alt="TechGlovia Global Talent" /><span className="brand-tagline">GLOBAL TALENT. FUTURE-READY TEAMS.</span></button>
       <button className="menu-btn" onClick={()=>setMobileOpen(!mobileOpen)} aria-label="Toggle menu">{mobileOpen?<X/>:<Menu/>}</button>
       <nav className={mobileOpen?'nav open':'nav'}>{nav.map(([id,label])=><button key={id} className={active===id?'nav-link selected':'nav-link'} onClick={()=>go(id)}>{label}</button>)}<button className="nav-cta" onClick={()=>go('employer')}>Hire Talent <ArrowRight size={16}/></button></nav>
     </div></header>

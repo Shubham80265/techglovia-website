@@ -183,3 +183,8 @@ body{background:#f7f9ff;color:var(--tg-ink);font-family:'DM Sans',Inter,system-u
 .candidate-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.candidate-upload{grid-column:1/-1}
 .candidate-upload input{padding:10px;background:#f7f9fd}.candidate-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
 @media(max-width:720px){.jobs-toolbar{grid-template-columns:1fr 1fr}.jobs-toolbar input{grid-column:1/-1}.candidate-fields{grid-template-columns:1fr}.candidate-session{align-items:flex-start;flex-direction:column}}
+
+.candidate-auth-tabs{display:flex;gap:8px;margin:22px 0 0;max-width:440px;padding:5px;border-radius:11px;background:#f0f4fb}
+.candidate-auth-tabs button{flex:1;border:0;border-radius:8px;padding:11px 14px;background:transparent;color:#526580;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.candidate-auth-tabs button.active{background:#fff;color:#244fd3;box-shadow:0 2px 8px #18345b18}
+.candidate-hint{font-size:11px;line-height:1.6;color:#71809a;font-weight:500}

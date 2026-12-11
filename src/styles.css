@@ -168,3 +168,18 @@ body{background:#f7f9ff;color:var(--tg-ink);font-family:'DM Sans',Inter,system-u
 @media(max-width:650px){.admin-layout{display:block}.admin-sidebar{min-height:0;padding:12px;display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.admin-sidebar .admin-wordmark{grid-column:1/-1;padding:5px 4px 12px;margin:0}.admin-sidebar .admin-wordmark img{width:175px}.admin-side-label{display:none}.admin-sidebar>button{justify-content:center;padding:10px 4px;font-size:10px;gap:6px}.admin-side-bottom{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;margin:5px 0 0;padding:10px 4px 0}.admin-side-bottom span{max-width:45%;overflow:hidden;text-overflow:ellipsis}.admin-main{padding:20px 12px}.admin-topbar h1{font-size:22px}.admin-panel{padding:15px}.admin-panel-heading{align-items:flex-start;flex-direction:column}.admin-form-grid{grid-template-columns:1fr}.admin-form-grid .full{grid-column:auto}.admin-job-row{align-items:flex-start;flex-wrap:wrap}.admin-row-actions{margin-left:54px}.admin-login-card{padding:26px 20px}}
 
 .footer-admin-link{display:inline-flex;align-items:center;gap:7px;margin-top:5px;padding:8px 11px;border:1px solid rgba(157,184,213,.35);border-radius:6px;color:#d8e8f7;text-decoration:none;font-size:11px;font-weight:700;transition:background .2s,border-color .2s}.footer-admin-link:hover{background:rgba(255,255,255,.09);border-color:#8dbbd5;color:#fff}
+
+/* Full platform upgrade: searchable jobs, privacy and candidate portal */
+.jobs-toolbar{display:grid;grid-template-columns:minmax(220px,2fr) repeat(3,minmax(130px,1fr));gap:10px;margin:0 0 22px}
+.jobs-toolbar input,.jobs-toolbar select{width:100%;min-width:0;border:1px solid #dbe4f2;border-radius:10px;padding:12px 13px;background:#fff;color:#1a3153;font:inherit;font-size:12px}
+.privacy-content{max-width:850px;margin:auto;padding:30px;background:#fff;border:1px solid #e5ebf5;border-radius:18px;box-shadow:0 12px 35px rgba(16,39,91,.05)}
+.privacy-content h3{color:#102c54;margin:20px 0 8px}.privacy-content p{color:#60728b;line-height:1.8;font-size:13px}.privacy-content a{color:#176eae;font-weight:700}
+.candidate-portal{min-height:100vh;padding:40px 18px;display:grid;place-items:center;background:radial-gradient(ellipse at 18% 15%,#203c78,#07152f 70%);font-family:Inter,system-ui,sans-serif}
+.candidate-panel{width:min(100%,860px);padding:clamp(22px,4vw,42px);border-radius:22px;background:#fff;box-shadow:0 30px 100px #0005}
+.candidate-panel h1{font-size:30px;color:#102443;margin:18px 0 7px}.candidate-panel>p{font-size:13px;color:#6c7c94;line-height:1.7}.candidate-back{font-size:12px;color:#3157df;text-decoration:none;font-weight:800}
+.candidate-auth{max-width:440px;display:grid;gap:16px;margin-top:25px}.candidate-auth label,.candidate-fields label{display:grid;gap:7px;font-size:12px;font-weight:700;color:#233957}
+.candidate-auth input,.candidate-fields input,.candidate-fields select{width:100%;padding:12px 13px;border:1px solid #dbe3f1;border-radius:9px;font:inherit;color:#132846;background:#fff}
+.candidate-session{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0;padding:14px;background:#f5f8ff;border-radius:12px;font-size:12px;color:#355071}
+.candidate-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.candidate-upload{grid-column:1/-1}
+.candidate-upload input{padding:10px;background:#f7f9fd}.candidate-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+@media(max-width:720px){.jobs-toolbar{grid-template-columns:1fr 1fr}.jobs-toolbar input{grid-column:1/-1}.candidate-fields{grid-template-columns:1fr}.candidate-session{align-items:flex-start;flex-direction:column}}

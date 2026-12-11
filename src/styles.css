@@ -101,3 +101,12 @@ body{background:#f7f9ff;color:var(--tg-ink);font-family:'DM Sans',Inter,system-u
 @media(max-width:900px){.hero{padding:86px 0 68px;min-height:auto}.hero-watermark{right:-12%;top:8%;width:65vw;height:68%;opacity:.13}.hero:after{right:8%;top:30%;font-size:54vw}.hero h1{font-size:clamp(46px,8vw,68px)}}
 @media(max-width:700px){.hero{padding:68px 0 48px}.hero-watermark{right:-28%;top:5%;width:90vw;height:52%;opacity:.11}.hero:after{right:-4%;top:23%;font-size:66vw}.hero h1{font-size:clamp(43px,12vw,58px);letter-spacing:-.05em}.hero-lead{font-size:15px}.hero-visual{margin-top:22px}}
 @media(prefers-reduced-motion:reduce){.hero-watermark,.hero:after{animation:none!important}}
+
+/* Supplied TechGlovia Global Talent brand treatment */
+.brand{min-width:0}
+.brand-logo{width:245px;height:auto;max-height:none;object-fit:contain;display:block;background:#fff;border-radius:7px;padding:5px 8px;box-shadow:0 2px 12px rgba(0,0,0,.12)}
+.brand-tagline{display:none}
+.footer-brand .brand-logo{width:270px;max-height:none;filter:none;background:#fff;border-radius:7px;padding:6px 9px;box-shadow:none}
+@media(max-width:900px){.brand-logo{width:215px}}
+@media(max-width:700px){.brand-logo{width:190px;max-height:none;padding:4px 6px}.footer-brand .brand-logo{width:225px}}
+@media(max-width:390px){.brand-logo{width:165px}}

@@ -49,7 +49,13 @@ export default function AdminPortal() {
     }
     if (!existing) {
       const {error}=await supabase.from('admin_sessions').insert({user_id:s.user.id,session_id:sid,...info});
-      if (error) { setMessage('Could not register this device session: '+error.message); return; }
+      if (error) {
+        const {data:raceWinner}=await supabase.from('admin_sessions').select('id,revoked_at').eq('session_id',sid).maybeSingle();
+        if (!raceWinner || raceWinner.revoked_at) { setMessage('Could not register this device session: '+error.message); return; }
+        setSessionId(sid); setUser(s.user);
+        await supabase.from('admin_sessions').update({last_seen_at:new Date().toISOString(),...info}).eq('session_id',sid);
+        return;
+      }
       setSessionId(sid); setUser(s.user);
       await supabase.from('admin_audit_events').insert({user_id:s.user.id,session_id:sid,event_type:'login_success',details:{...info}});
     } else {

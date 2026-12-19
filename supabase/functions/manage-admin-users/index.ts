@@ -45,11 +45,22 @@ Deno.serve(async(req)=>{
   if(getError||!target)return json({error:"Team member not found"},404);
   if(!["admin","recruiter"].includes(target.app_metadata?.role))return json({error:"Account is not an authorized team member"},400);
   if(target.app_metadata?.role==="admin")return json({error:"Owner accounts cannot be revoked from this screen."},400);
-  const metadata={...target.app_metadata};delete metadata.role;delete metadata.display_name;
-  const {error:updateError}=await admin.auth.admin.updateUserById(userId,{app_metadata:metadata,ban_duration:"876000h"});
+  if(target.app_metadata?.role!=="recruiter")return json({error:"Only recruiter accounts can be paused."},400);
+  const {error:updateError}=await admin.auth.admin.updateUserById(userId,{ban_duration:"876000h"});
   if(updateError)return json({error:updateError.message},400);
   await admin.from("admin_sessions").update({revoked_at:new Date().toISOString(),revoked_by:user.id}).eq("user_id",userId).is("revoked_at",null);
   await admin.from("admin_audit_events").insert({user_id:user.id,session_id:sid,event_type:"recruiter_access_revoked",details:{recruiter_user_id:userId,email:target.email}});
+  return json({success:true});
+ }
+ if(body.action==="reactivate"){
+  const userId=String(body.user_id||"");
+  if(!userId)return json({error:"Recruiter account is required"},400);
+  const {data:{user:target},error:getError}=await admin.auth.admin.getUserById(userId);
+  if(getError||!target)return json({error:"Recruiter not found"},404);
+  if(target.app_metadata?.role!=="recruiter")return json({error:"Account is not a recruiter"},400);
+  const {error:updateError}=await admin.auth.admin.updateUserById(userId,{ban_duration:"none"});
+  if(updateError)return json({error:updateError.message},400);
+  await admin.from("admin_audit_events").insert({user_id:user.id,session_id:sid,event_type:"recruiter_access_restored",details:{recruiter_user_id:userId,email:target.email}});
   return json({success:true});
  }
  return json({error:"Unsupported action"},400);

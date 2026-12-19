@@ -30,12 +30,14 @@ language sql
 stable
 security definer
 set search_path = ''
-set row_security = off
+set row_security = 'off'
 as $$
   select c.application_ref, c.application_status, c.status_updated_at
   from public.candidates c
-  where c.application_ref = upper(trim(p_reference))
-    and c.tracking_token_hash = encode(extensions.digest(upper(trim(p_access_code)), 'sha256'), 'hex')
+  where c.application_ref = upper(trim(coalesce(p_reference, '')))
+    and c.tracking_token_hash = encode(sha256(convert_to(upper(trim(coalesce(p_access_code, ''))), 'UTF8')), 'hex')
+    and length(trim(coalesce(p_reference, ''))) between 8 and 64
+    and length(trim(coalesce(p_access_code, ''))) = 32
   limit 1;
 $$;
 

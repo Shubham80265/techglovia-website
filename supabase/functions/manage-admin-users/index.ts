@@ -1,7 +1,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 const cors = {"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"authorization, x-client-info, apikey, content-type","Access-Control-Allow-Methods":"POST, OPTIONS"};
 const json=(body,status=200)=>new Response(JSON.stringify(body),{status,headers:{...cors,"Content-Type":"application/json"}});
-function claims(token:string){try{return JSON.parse(atob(token.split(".")[1].replace(/-/g,"+").replace(/_/g,"/")))}catch{return {}}}
+function claims(token:string){try{const part=token.split(".")[1];if(!part)return {};const normalized=part.replace(/-/g,"+").replace(/_/g,"/");return JSON.parse(atob(normalized+"=".repeat((4-normalized.length%4)%4)))}catch{return {}}}
 Deno.serve(async(req)=>{
  if(req.method==="OPTIONS")return new Response("ok",{headers:cors});
  if(req.method!=="POST")return json({error:"Method not allowed"},405);
@@ -15,8 +15,9 @@ Deno.serve(async(req)=>{
  const sid=claims(token).session_id;
  if(!sid)return json({error:"No active owner session"},403);
  const admin=createClient(url,service);
- const {data:session}=await admin.from("admin_sessions").select("id").eq("session_id",sid).eq("user_id",user.id).is("revoked_at",null).maybeSingle();
- if(!session)return json({error:"This owner device session is not active"},403);
+ const {data:session,error:sessionError}=await admin.from("admin_sessions").select("id").eq("session_id",sid).eq("user_id",user.id).is("revoked_at",null).maybeSingle();
+ if(sessionError)return json({error:"Could not verify owner session: "+sessionError.message},500);
+ if(!session)return json({error:"Owner session was not found or has been revoked. Sign out and sign in again, then retry."},403);
  let body:any;try{body=await req.json()}catch{return json({error:"Invalid JSON body"},400)}
  if(body.action==="list"){
   const {data,error}=await admin.auth.admin.listUsers({page:1,perPage:1000});

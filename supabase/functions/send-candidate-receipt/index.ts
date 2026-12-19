@@ -27,11 +27,13 @@ Deno.serve(async (req: Request) => {
     }
     const supabaseUrl = Deno.env.get("SUPABASE_URL");
     const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-    const resendApiKey = Deno.env.get("RESEND_API_KEY");
-    const fromEmail = Deno.env.get("CANDIDATE_RECEIPT_FROM") || "TechGlovia <no-reply@auth.techglovia.com>";
-    if (!supabaseUrl || !serviceRoleKey || !resendApiKey) {
-      console.error("Missing required email function configuration.");
-      return json(503, { error: "Email delivery is not configured yet." });
+    const zohoSendToken = Deno.env.get("ZOHO_CPAAS_SEND_TOKEN");
+    const fromEmail = Deno.env.get("CANDIDATE_RECEIPT_FROM") || "no-reply@techglovia.com";
+    const fromName = Deno.env.get("CANDIDATE_RECEIPT_FROM_NAME") || "TechGlovia Recruitment";
+    const zohoApiUrl = Deno.env.get("ZOHO_CPAAS_EMAIL_API_URL") || "https://cpaas.zoho.com/v1.1/email";
+    if (!supabaseUrl || !serviceRoleKey || !zohoSendToken) {
+      console.error("Missing required Zoho transactional email configuration.");
+      return json(503, { error: "Zoho transactional email is not configured yet." });
     }
     const supabase = createClient(supabaseUrl, serviceRoleKey, {
       auth: { persistSession: false, autoRefreshToken: false },
@@ -93,18 +95,23 @@ Keep both details secure. Anyone with both may be able to view your application 
 Kind regards,
 Recruitment Team
 TechGlovia\`;
-    const response = await fetch("https://api.resend.com/emails", {
+    const response = await fetch(zohoApiUrl, {
       method: "POST",
-      headers: { "Authorization": \`Bearer \${resendApiKey}\`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: fromEmail, to: [email],
-        subject: \`TechGlovia has received your resume | \${reference}\`, html, text: textBody }),
+      headers: { "Authorization": zohoSendToken, "Accept": "application/json", "Content-Type": "application/json" },
+      body: JSON.stringify({
+        from: { address: fromEmail, name: fromName },
+        to: [{ email_address: { address: email } }],
+        subject: `TechGlovia has received your resume | ${reference}`,
+        htmlbody: html,
+        textbody: textBody,
+      }),
     });
     const result = await response.json().catch(() => ({}));
-    if (!response.ok) {
-      console.error("Resend delivery failed:", response.status, result);
+    if (!response.ok || result?.error) {
+      console.error("Zoho CPaaS delivery failed:", response.status, result);
       return json(502, { error: "The confirmation email could not be delivered." });
     }
-    return json(200, { sent: true, id: result.id ?? null });
+    return json(200, { sent: true, provider: "Zoho CPaaS", response: result });
   } catch (error) {
     console.error("Candidate receipt email error:", error);
     return json(500, { error: "Unable to process the confirmation email." });

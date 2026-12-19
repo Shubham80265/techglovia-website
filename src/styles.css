@@ -416,3 +416,50 @@ body{background:var(--tg-paper);color:var(--tg-ink)}
 @media(max-width:900px){.hero{padding:76px 0}.hero-grid{gap:35px}.industry-grid{grid-template-columns:repeat(2,1fr)}.nav{gap:12px}}
 @media(max-width:700px){.header{background:rgba(249,250,246,.97)}.nav{background:#f8faf5;border:1px solid var(--tg-line)}.hero{padding:64px 0 58px}.hero h1{font-size:clamp(42px,11vw,58px);letter-spacing:-2.5px}.hero-visual{height:340px}.section,.industry-section,.process-section{padding:66px 0}.industry-grid,.process-grid,.service-detail-grid,.staffing-models{grid-template-columns:1fr}.staffing-models ul{columns:1}.cta-inner{gap:24px}.page-hero{padding:58px 0}.industry-card{min-height:0}}
 @media(prefers-reduced-motion:reduce){.industry-card,.service-card{transition:none}}
+
+
+/* Job listings: keep the light card surface and enforce accessible text contrast.
+   These explicit rules override legacy dark-theme declarations that were leaking
+   into the white job cards. */
+.job-card{
+  background:#ffffff!important;
+  color:#172b20!important;
+  border-color:#dce4d8!important;
+}
+.job-card .job-category{
+  color:#557b2f!important;
+  font-weight:800;
+}
+.job-card h3,
+.job-card .job-subheading{
+  color:#172b20!important;
+}
+.job-card .job-meta,
+.job-card .job-desc,
+.job-card .job-points,
+.job-card .job-skills p{
+  color:#46564b!important;
+}
+.job-card .job-points li{
+  color:#46564b!important;
+}
+.job-card .job-skills b{
+  color:#385b24!important;
+}
+.job-card .job-meta svg{
+  color:#607563!important;
+}
+.job-card .btn,
+.job-card .btn.primary{
+  color:#ffffff!important;
+}
+.job-card a,
+.job-card button{
+  color:inherit;
+}
+.job-card .btn.primary{
+  background:#182b22!important;
+}
+.job-card .btn.primary:hover{
+  background:#304c39!important;
+}

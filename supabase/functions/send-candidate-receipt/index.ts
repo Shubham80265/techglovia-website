@@ -28,9 +28,9 @@ Deno.serve(async (req: Request) => {
     const supabaseUrl = Deno.env.get("SUPABASE_URL");
     const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
     const zohoSendToken = Deno.env.get("ZOHO_CPAAS_SEND_TOKEN");
-    const fromEmail = Deno.env.get("CANDIDATE_RECEIPT_FROM") || "no-reply@techglovia.com";
+    const fromEmail = Deno.env.get("CANDIDATE_RECEIPT_FROM") || "hr@techglovia.com";
     const fromName = Deno.env.get("CANDIDATE_RECEIPT_FROM_NAME") || "TechGlovia Recruitment";
-    const zohoApiUrl = Deno.env.get("ZOHO_CPAAS_EMAIL_API_URL") || "https://cpaas.zoho.com/v1.1/email";
+    const zohoApiUrl = Deno.env.get("ZOHO_CPAAS_EMAIL_API_URL") || "https://cpaas.zoho.in/v1.1/email";
     if (!supabaseUrl || !serviceRoleKey || !zohoSendToken) {
       console.error("Missing required Zoho transactional email configuration.");
       return json(503, { error: "Zoho transactional email is not configured yet." });

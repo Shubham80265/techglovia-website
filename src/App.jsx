@@ -6,39 +6,13 @@ const email = 'info@techglovia.com';
 const phone = '+1 (942) 888-8079';
 const officeAddress = 'Raheja Woods, 8, Central Avenue, Kalyani Nagar, Pune, Maharashtra, India – 411006';
 const canadaHeadquartersAddress = '1200 Bay St., Unit 1201, Toronto, ON, Canada – M5R 2A5';
-const FEATURED_JOBS = [{
-  id: 'featured-senior-java-developer-canada', title: 'Senior Java Developer', category: 'IT', location: 'Canada',
-  employment_type: 'Employment type to be confirmed',
-  description: 'We are seeking a highly skilled Senior Java Developer to join our growing recruitment network. You will design, develop, and lead innovative solutions using modern Java technologies, while leveraging AI tools to build scalable and high-performance applications.',
-  requirements: ['6+ years of professional software engineering experience','3+ years of hands-on full-stack development','Experience building scalable, customer-facing applications','Strong leadership and mentorship skills','Passion for innovation and continuous learning'],
-  skills: [['Backend','Core Java, Spring Boot, Microservices'],['Databases','SQL Server, PostgreSQL, Oracle, MongoDB'],['Frontend','JavaScript, TypeScript, React / Angular (plus)'],['DevOps & Cloud','Docker, Kubernetes, AWS / Azure / GCP'],['AI/ML Tools','GitHub Copilot, Devin, Claude Code, Cursor (plus)'],['Other','GitHub, Performance Tuning, Strong Problem-Solving']]
-}, {
-  id: 'featured-data-engineer-toronto', title: 'Data Engineer', category: 'IT', location: 'Toronto, Ontario, Canada',
-  employment_type: 'Full-Time',
-  description: 'Join the Safety and Customer Care team supporting large-scale human and AI interactions. You will own data modeling and pipelines that power associate and AI agent platforms, ensuring reliable data, accurate reporting, and actionable business insights.',
-  requirements: ['Bachelor’s degree in Computer Science, Engineering, Mathematics, Statistics, or a related field','4+ years of experience in data engineering, ideally with large-scale distributed systems','Strong skills in Spark, Python, and SQL performance tuning','Experience with AWS, Hadoop/S3, Hive, Presto, and Airflow','Understanding of ETL, workflow orchestration, and data warehousing','Collaborative mindset and strong problem-solving skills'],
-  skills: [['Data Engineering','Data modeling, scalable pipelines'],['Programming','Python, SQL, Spark'],['Cloud & Data','AWS, Hadoop/S3, Hive, Presto'],['Orchestration','Airflow, ETL, data warehousing']]
-}, {
-  id: 'featured-devops-engineer-canada', title: 'DevOps Engineer', category: 'IT', location: 'Canada',
-  employment_type: 'Full-Time',
-  description: 'We are looking for a skilled DevOps Engineer to manage continuous integration and continuous delivery processes for cloud-native and traditional IT applications. You will support deployment automation, release management, infrastructure administration, and reliable production releases.',
-  requirements: ['Bachelor’s degree in an engineering discipline','8+ years of overall IT experience and at least 4 years working with CI/CD pipelines','Experience with IBM UrbanCode Deploy, Subversion, CloudBees, Jenkins, Bitbucket (Git), and Nexus','Knowledge of release and change management processes','Familiarity with Scrum and Agile methodologies','Strong troubleshooting, automation, and communication skills'],
-  skills: [['CI/CD','Jenkins, CloudBees, IBM UrbanCode Deploy'],['Source Control','Git, Bitbucket, Subversion'],['Build & Release','Maven, Gradle, Nexus'],['Methods','Agile, Scrum, release management']]
-}, {
-  id: 'featured-qa-analyst-toronto', title: 'QA Analyst', category: 'IT', location: 'Toronto, Ontario, Canada',
-  employment_type: 'Employment type to be confirmed',
-  description: 'Help ensure the quality, reliability, and performance of software applications. You will work closely with development and product teams, combining manual testing, automation, API validation, and AI-assisted QA practices.',
-  requirements: ['Bachelor’s degree in Computer Science, Engineering, or a related field, or equivalent experience','4+ years of experience in software quality assurance','Knowledge of functional, integration, regression, and UAT testing','Experience with SQL, REST/SOAP APIs, and test automation using Playwright','Familiarity with Jira, TestRail, Bitbucket, CI/CD, and Agile methodologies','Excellent communication and problem-solving skills'],
-  skills: [['Testing','Functional, integration, regression, UAT'],['Automation','Playwright, test frameworks'],['API & Data','REST, SOAP, SQL'],['Tools','Jira, TestRail, Bitbucket, Octopus']]
-}];
-
 function App() {
   const [active, setActive] = useState(() => { const requested = new URLSearchParams(window.location.search).get('section'); return ['home','about','services','jobs','candidate','tracking','employer','contact','privacy'].includes(requested) ? requested : 'home'; });
   const [mobileOpen, setMobileOpen] = useState(false);
   const [selectedHomeService, setSelectedHomeService] = useState(null);
-  const [jobs, setJobs] = useState(supabase ? [] : FEATURED_JOBS);
+  const [jobs, setJobs] = useState([]);
   const [jobsLoading, setJobsLoading] = useState(Boolean(supabase));
-  const [jobLoadError, setJobLoadError] = useState('');
+  const [jobLoadError, setJobLoadError] = useState(supabase ? '' : 'Live job listings are temporarily unavailable. Please contact info@techglovia.com for current openings.');
   const [savedJobIds, setSavedJobIds] = useState(() => { try { return JSON.parse(localStorage.getItem('techglovia-saved-jobs') || '[]'); } catch { return []; } });
   const [showSavedOnly, setShowSavedOnly] = useState(false);
   const [notice, setNotice] = useState('');
@@ -80,7 +54,7 @@ function App() {
     if (ogDescription) ogDescription.content = descriptions[active] || descriptions.home;
   }, [active]);
   async function loadJobs() {
-    if (!supabase) return;
+    if (!supabase) { setJobLoadError('Live job listings are temporarily unavailable. Please contact info@techglovia.com for current openings.'); return; }
     setJobsLoading(true); setJobLoadError('');
     try {
       const { data, error } = await supabase.from('jobs').select('id,title,category,location,country,employment_type,description,requirements,skills,created_at').eq('is_active', true).order('created_at', { ascending:false });

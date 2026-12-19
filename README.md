@@ -1,6 +1,6 @@
 # TechGlovia — global recruitment website
 
-TechGlovia connects employers and candidates through IT and non-IT recruitment across Canada, the United States and the United Kingdom.
+TechGlovia connects employers and candidates through IT and non-IT recruitment across Canada and the United States.
 
 ## Stack
 - React 18 + Vite
@@ -56,5 +56,5 @@ Candidates open **Submit Your Resume**, provide their contact and experience det
 Changes on feature branches create Vercel Preview deployments. Review the preview and build output before merging to the production branch. Production deployments should only follow a successful preview and database/security review.
 
 ## Contact
-- Email: Hr@techglovia.com
+- Email: hr@techglovia.com
 - Phone: +1 9428888079

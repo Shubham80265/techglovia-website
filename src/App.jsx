@@ -120,7 +120,17 @@ function App() {
         throw insertError;
       }
       setSubmissionReceipt({reference:applicationRef,accessCode});
-      setNotice('Your application has been received successfully. Keep the reference number and access code below to check its status.');
+      let emailNotice = ' Your confirmation email has been sent.';
+      try {
+        const { error: emailError } = await supabase.functions.invoke('send-candidate-receipt', {
+          body: { email:candidate.email, reference:applicationRef, accessCode }
+        });
+        if (emailError) throw emailError;
+      } catch (emailError) {
+        console.error('Candidate receipt email could not be sent:', emailError);
+        emailNotice = ' We could not send the confirmation email just now, so please save the reference and access code shown below.';
+      }
+      setNotice('Your application has been received successfully.' + emailNotice + ' Keep both tracking details safe.');
       setCandidate({ full_name:'', email:'', phone:'', location:'', country:'Canada', area:'IT', experience:'', role:'', work_authorization:'', consent:false }); setFile(null); e.target.reset();
     } catch (err) { setNotice(err.message || 'Something went wrong. Please try again.'); }
     finally { setCandidateBusy(false); }

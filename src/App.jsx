@@ -13,7 +13,7 @@ function App() {
   const [jobs, setJobs] = useState([]);
   const [jobsLoading, setJobsLoading] = useState(Boolean(supabase));
   const [jobLoadError, setJobLoadError] = useState(supabase ? '' : 'Live job listings are temporarily unavailable. Please contact info@techglovia.com for current openings.');
-  const [savedJobIds, setSavedJobIds] = useState(() => { try { return JSON.parse(localStorage.getItem('techglovia-saved-jobs') || '[]'); } catch { return []; } });
+  const [savedJobIds, setSavedJobIds] = useState(() => { try { const saved = JSON.parse(localStorage.getItem('techglovia-saved-jobs') || '[]'); return Array.isArray(saved) ? saved.filter(id => typeof id === 'string') : []; } catch { return []; } });
   const [showSavedOnly, setShowSavedOnly] = useState(false);
   const [notice, setNotice] = useState('');
   const [candidateBusy, setCandidateBusy] = useState(false);

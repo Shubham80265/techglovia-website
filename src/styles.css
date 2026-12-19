@@ -204,3 +204,20 @@ html{scroll-behavior:smooth}body{color:var(--ink);background:#fff}
 .home-service-details .service-detail-grid article{background:rgba(255,255,255,.96);border-color:rgba(255,255,255,.35);min-height:145px}
 @keyframes serviceReveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:700px){.home-service-details{padding:20px}.home-service-details .service-detail-grid{grid-template-columns:1fr}}
+
+/* Keep expanded service details visually consistent with WHERE WE RECRUIT cards */
+.home-service-details{padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;animation:serviceReveal .35s ease both}
+.home-service-details .detail-intro{margin:0 0 22px}
+.home-service-details .detail-intro .eyebrow{color:#73ddec}
+.home-service-details .detail-intro h3{font:800 25px Manrope,sans-serif;color:#f7f9ff;margin:10px 0}
+.home-service-details .detail-intro p{font-size:13px;line-height:1.8;color:#c2d0e6;max-width:720px;margin:0}
+.home-service-details .service-detail-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:0}
+.home-service-details .service-detail-grid article{position:relative;overflow:hidden;isolation:isolate;min-height:205px;padding:26px 27px;border-radius:17px;border:1px solid rgba(151,211,255,.2);background:linear-gradient(135deg,rgba(34,66,112,.78),rgba(11,26,56,.92));box-shadow:0 14px 38px rgba(0,0,0,.17);backdrop-filter:blur(10px);transition:transform .4s,border-color .35s,box-shadow .35s}
+.home-service-details .service-detail-grid article:after{content:"";position:absolute;z-index:-1;width:190px;height:190px;right:-85px;bottom:-115px;border-radius:50%;background:radial-gradient(circle,rgba(117,104,255,.28),transparent 70%);transition:transform .5s}
+.home-service-details .service-detail-grid article:hover{transform:translateY(-7px) scale(1.012);border-color:rgba(106,224,242,.65);box-shadow:0 24px 52px rgba(0,0,0,.27)}
+.home-service-details .service-detail-grid article:hover:after{transform:scale(1.5)}
+.home-service-details .service-detail-grid article>span{color:#73ddec;font-size:9px;letter-spacing:1.3px;font-weight:800}
+.home-service-details .service-detail-grid h3{font:700 19px Manrope,sans-serif;color:#fff;margin:14px 0 8px}
+.home-service-details .service-detail-grid p{font-size:12.5px;line-height:1.85;color:#c0d0e6;margin:0}
+@media(max-width:900px){.home-service-details .service-detail-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.home-service-details .service-detail-grid{grid-template-columns:1fr}.home-service-details .service-detail-grid article{min-height:0}}

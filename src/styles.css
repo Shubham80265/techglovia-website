@@ -52,3 +52,37 @@ html{scroll-behavior:smooth}body{color:var(--ink);background:#fff}
 .address-card>b{position:relative;z-index:1;display:block;line-height:1.8;color:#173458}
 .footer-contact span{display:block}
 .footer-contact span b{color:#fff}
+
+
+/* Job-card readability: retain the established white-and-blue TechGlovia theme. */
+.job-card{background:linear-gradient(145deg,#fff 0%,#f8fbff 100%);color:#24364b}
+.job-card h3,.job-subheading{color:#193a58}
+.job-category{color:#1684b3}
+.job-meta,.job-desc,.job-points,.job-skills p{color:#63758a}
+.job-skills b{color:#1c456b}
+.job-card .btn.primary{background:#147eac;color:#fff}
+.job-card .btn.primary:hover{background:#0e628b}
+.industry-section{padding:82px 0;background:#f6f9fc}
+.industry-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.industry-card{background:#fff;border:1px solid #e5ebf0;border-radius:9px;padding:25px;min-height:170px}
+.industry-card>span,.service-detail-grid article>span{font-size:9px;letter-spacing:1.3px;font-weight:800;color:#1684b3}
+.industry-card h3{font:700 17px Manrope,sans-serif;color:#183a59;margin:14px 0 8px}
+.industry-card p,.service-detail-grid p{font-size:12px;line-height:1.8;color:#718397}
+.capability-note{font-size:11px;line-height:1.7;color:#8292a1;margin-top:18px}
+.process-section{padding:78px 0;background:#fff}
+.process-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;margin-top:35px}
+.process-grid article{border-top:2px solid #d7e8f1;padding-top:17px}
+.process-grid article>b{font-size:10px;letter-spacing:1px;color:#1684b3}
+.process-grid h3{font:700 17px Manrope,sans-serif;color:#183a59;margin:12px 0 8px}
+.process-grid p{font-size:12px;line-height:1.8;color:#718397}
+.service-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
+.service-detail-grid article{background:#fff;border:1px solid #e5ebf0;border-radius:9px;padding:25px}
+.service-detail-grid h3{font:700 19px Manrope,sans-serif;color:#183a59;margin:12px 0 8px}
+.staffing-models{margin-top:20px;padding:28px;background:#f2f7fa;border:1px solid #e1ebf1;border-radius:9px;display:grid;grid-template-columns:1fr 1.4fr;gap:24px}
+.staffing-models h3{font:700 20px Manrope,sans-serif;color:#183a59;margin:12px 0}
+.staffing-models ul{margin:0;padding-left:18px;columns:2;color:#63758a;font-size:12px;line-height:2}
+@media(max-width:900px){.industry-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.industry-grid,.process-grid,.service-detail-grid,.staffing-models{grid-template-columns:1fr}.staffing-models ul{columns:1}}
+
+/* Candidate tracking confirmation and result panels */
+.tracking-receipt,.tracking-result{margin-top:22px;padding:22px;border:1px solid #dce7f3;border-radius:12px;background:linear-gradient(145deg,#f7fbff,#eef5ff)}.tracking-receipt h3{margin:0 0 7px;color:#102b4c;font:800 18px Manrope,sans-serif}.tracking-receipt p,.tracking-result p{font-size:12px;line-height:1.7;color:#60748b}.tracking-receipt>div{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:12px;margin-top:12px;padding:12px;background:#fff;border:1px solid #e1e9f2;border-radius:8px}.tracking-receipt span,.tracking-result>span{display:block;font-size:9px;font-weight:800;letter-spacing:1px;color:#75869b;text-transform:uppercase}.tracking-receipt strong{font-size:13px;letter-spacing:.7px;color:#102e50;overflow-wrap:anywhere}.tracking-receipt button{border:1px solid #d6e2ef;background:#f7fbff;border-radius:6px;padding:7px 10px;color:#24517b;font-size:11px;font-weight:700}.tracking-receipt small{display:block;margin-top:13px;color:#71839a;font-size:10px;line-height:1.6}.tracking-result h2{margin:7px 0;color:#176caa;font:800 26px Manrope,sans-serif}.tracking-result a{color:#176caa}.tracking-form{max-width:760px;margin:auto}@media(max-width:700px){.tracking-receipt>div{grid-template-columns:1fr auto}.tracking-receipt>div span{grid-column:1/-1}.tracking-receipt strong{font-size:11px}.tracking-result h2{font-size:22px}}

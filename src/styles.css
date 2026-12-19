@@ -510,3 +510,85 @@ html{scroll-behavior:smooth}body{color:var(--ink);background:#fff}
 .footer-brand-logo{width:174px;height:48px;aspect-ratio:auto;object-fit:contain}
 .footer-wordmark:hover{transform:translateY(-4px);border-color:#9bd4c9;box-shadow:0 16px 36px rgba(100,181,166,.16)}
 @media(prefers-reduced-motion:reduce){.what-we-do,.work-process,.footer-immersive{animation:none!important}}
+
+
+/* TechGlovia visual system refresh — restrained, consistent and editorial */
+:root{--ink:#15283d;--ink-soft:#526579;--teal:#147d78;--teal-bright:#2aa69a;--mist:#edf4f2;--line:#dce7e4;--warm:#e5a978;--violet:#8584b8}
+body{color:var(--ink);background:#fbfcfb}
+.header{height:76px;background:rgba(255,255,255,.94);border-bottom:1px solid rgba(21,40,61,.08);box-shadow:0 6px 24px rgba(21,40,61,.035);backdrop-filter:blur(16px)}
+.brand-logo{width:170px;height:auto;max-height:48px;object-fit:contain}
+.brand{gap:0}
+.nav{gap:clamp(15px,2vw,27px)}
+.nav-link{font-size:13px;color:#536779;transition:color .2s,transform .2s}
+.nav-link:hover,.nav-link.selected{color:var(--teal);transform:translateY(-1px)}
+.nav-cta,.primary{background:linear-gradient(115deg,#126d70,#1b958b);border-radius:7px;box-shadow:0 7px 18px rgba(20,125,120,.16);transition:transform .25s,box-shadow .25s}
+.nav-cta:hover,.primary:hover{background:linear-gradient(115deg,#105e62,#16877f);transform:translateY(-2px);box-shadow:0 12px 25px rgba(20,125,120,.24)}
+.hero{padding:58px 0 54px;background:linear-gradient(115deg,#f4f7f6 0%,#edf4f2 52%,#e9f0f2 100%)}
+.hero:before{background:radial-gradient(ellipse at 80% 15%,rgba(42,166,154,.13),transparent 38%),radial-gradient(ellipse at 4% 90%,rgba(133,132,184,.10),transparent 34%)}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(246,249,247,.97) 0%,rgba(242,247,245,.88) 48%,rgba(234,242,241,.72) 100%),url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=2000&q=85") center/cover;opacity:.32;pointer-events:none}
+.hero-grid{gap:clamp(30px,4vw,56px)}
+.hero h1{color:#142b40;font-size:clamp(40px,4.6vw,59px);letter-spacing:-2.5px}
+.hero h1 em,.section-heading h2 em{background:linear-gradient(100deg,#147d78,#328f91 55%,#8584b8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-lead{color:#5d6f7b}
+.hero .eyebrow{color:#167d78}
+.hero .eyebrow span{background:#2aa69a}
+.hero-visual{filter:drop-shadow(0 20px 28px rgba(27,58,68,.09))}
+.main-card{border-radius:18px;border-color:rgba(255,255,255,.8);box-shadow:0 25px 70px rgba(25,57,65,.14)}
+.visual-illustration{background:linear-gradient(140deg,#e9f3f0,#e9edf5)}
+.orbit{border-color:rgba(31,133,126,.25)}
+.connection{color:#fff;background:linear-gradient(135deg,#167d78,#568eaa);box-shadow:0 9px 25px rgba(20,125,120,.28)}
+.person-a .body{background:#244f68}.person-b .body{background:#2a9288}
+.float-tag{border:1px solid #e4eeeb;box-shadow:0 12px 25px rgba(28,58,65,.1)}
+.float-tag svg{color:#17877f}
+.float-stat{border:1px solid #e2ece8;border-radius:12px}
+.float-stat strong{color:#176f70}
+.progress i{background:linear-gradient(90deg,#147d78,#56b8a4,#9a9ac8)}
+.hero-square{background:linear-gradient(135deg,#c8e3dc,#d7d9ed);opacity:.8}
+.trust-strip{background:#fff;border-bottom:1px solid #e8efec}
+.trust-inner b{color:#40596a}.trust-inner svg{color:#19847d}
+.what-we-do{background:linear-gradient(135deg,#f6f8f5,#edf4f1 58%,#eef1f5);color:#1b3344;animation:none}
+.what-we-do:after{opacity:.10;mix-blend-mode:multiply;background-image:linear-gradient(90deg,rgba(246,249,246,.92),rgba(231,241,237,.78)),url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=2000&q=80")}
+.what-we-do .section-heading h2{color:#1b3344}
+.what-we-do .section-heading p{color:#60747a}
+.what-we-do .eyebrow{color:#167d78}
+.what-we-do .service-card{background:rgba(255,255,255,.9);border:1px solid rgba(34,112,104,.13);box-shadow:0 12px 34px rgba(31,65,67,.055);border-radius:13px}
+.what-we-do .service-card:hover{transform:translateY(-7px);box-shadow:0 22px 48px rgba(31,65,67,.11);border-color:rgba(42,166,154,.42)}
+.what-we-do .service-icon{background:linear-gradient(135deg,#dcefe8,#e7e8f2);color:#197e78;border-radius:12px}
+.what-we-do .service-card h3{color:#1b3949}
+.what-we-do .service-card p{color:#65777b}
+.work-process{background:linear-gradient(120deg,#172a40 0%,#24384e 58%,#244a50 100%);animation:none}
+.work-process:after{opacity:.12;background-image:linear-gradient(110deg,rgba(18,37,57,.92),rgba(31,62,75,.78)),url("https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=2000&q=80")}
+.work-process .eyebrow{color:#9bd4c9}
+.work-process .section-heading h2{color:#f7faf9}
+.work-process .section-heading h2 em{background:linear-gradient(100deg,#9bd8ca,#b5c5df);-webkit-background-clip:text;background-clip:text;color:transparent}
+.work-process .section-heading p{color:#c2d0d4}
+.work-process .process-grid article,.work-process .process-grid article:nth-child(2),.work-process .process-grid article:nth-child(3){background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.045));border:1px solid rgba(204,232,225,.18);border-radius:14px;backdrop-filter:blur(12px)}
+.work-process .process-grid article:hover{border-color:rgba(151,216,203,.56);transform:translateY(-6px);box-shadow:0 24px 48px rgba(0,0,0,.2)}
+.work-process .process-grid article>b{background:linear-gradient(135deg,#a6ded0,#c5c5e4);color:#1c3546;box-shadow:0 0 0 7px rgba(157,215,204,.12)}
+.work-process .process-grid h3{color:#fff}.work-process .process-grid p{color:#c7d4d7}
+.cta-band{background:linear-gradient(110deg,#e9f2ef,#e8edf4);position:relative;overflow:hidden}
+.cta-band:before{background:radial-gradient(ellipse at 85% 20%,rgba(42,166,154,.18),transparent 42%),linear-gradient(110deg,rgba(231,241,237,.96),rgba(231,236,244,.93))}
+.cta-band:after{border-color:rgba(32,129,119,.15);box-shadow:0 0 0 42px rgba(42,166,154,.045),0 0 0 84px rgba(133,132,184,.04)}
+.cta-band .eyebrow{color:#187d77}
+.cta-inner h2{color:#172e42}.cta-inner h2 em{background:linear-gradient(100deg,#147d78,#668e9e,#8584b8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cta-inner p{color:#5e7079}
+.cta-band .btn.white{background:linear-gradient(115deg,#147d78,#249b8e);color:white;box-shadow:0 10px 24px rgba(20,125,120,.17)}
+.cta-band .btn.outline-light{border-color:#9db7b2;color:#34545a}
+.footer-immersive{background:linear-gradient(115deg,#13283d 0%,#1d3548 58%,#1d4549 100%);animation:none}
+.footer-backdrop{opacity:.38}
+.footer-nav-column h4:after{background:linear-gradient(90deg,#77c9b7,#8f9dc9,#d3ad8c)}
+.footer-nav-column>button:before,.footer-nav-column>a:before{background:linear-gradient(90deg,#77c9b7,#8f9dc9)}
+.footer-immersive .footer-contact>a:hover{color:#9de0d0}
+.footer-immersive .footer-address>svg{color:#8fd0c3}
+.footer-wordmark{width:170px;height:56px;padding:7px 11px;border-radius:7px}
+.footer-brand-logo{width:148px;height:42px}
+.page-hero{background:linear-gradient(115deg,#172d43,#20535a);position:relative;overflow:hidden}
+.page-hero:after{content:"";position:absolute;inset:0;opacity:.10;background:url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1800&q=80") center/cover;pointer-events:none}
+.page-hero .container{position:relative;z-index:1}
+.form-card,.contact-card,.job-card,.about-panel,.service-detail-grid article{border-radius:12px}
+.form-card{box-shadow:0 18px 45px rgba(21,54,67,.055)}
+.btn,.service-card,.job-card,.contact-card{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.nav-link:focus-visible,.nav-cta:focus-visible,.btn:focus-visible{outline:3px solid rgba(42,166,154,.45);outline-offset:3px}
+@media(max-width:900px){.header{height:70px}.nav{gap:12px}.nav-link{font-size:12px}}
+@media(max-width:760px){.brand-logo{width:150px}.hero{padding:36px 0 38px}.hero-grid{gap:4px}.hero-visual{height:350px}.trust-inner{flex-wrap:wrap;justify-content:center;padding:20px 0}.trust-inner>span{width:100%;text-align:center}}
+@media(prefers-reduced-motion:reduce){.hero:after,.hero-copy,.hero-visual,.main-card,.float-tag,.float-stat,.what-we-do,.work-process,.footer-immersive{animation:none!important;transition:none!important}}

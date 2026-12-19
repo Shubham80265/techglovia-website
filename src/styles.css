@@ -1033,3 +1033,38 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 @media(prefers-reduced-motion:reduce){
  .process-grid article,.process-grid article:before,.process-grid article:after,.process-flow svg,.service-card-button,.service-card-button:before{animation:none!important;transition:none!important}
 }
+
+
+/* Stabilise the three informational cards: equal columns, no overlap or fake click affordance. */
+.process-section.work-process .process-grid{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:22px!important;
+  width:100%!important;
+  align-items:stretch!important;
+  position:relative!important;
+  isolation:isolate!important;
+}
+.process-section.work-process .process-grid>article{
+  position:relative!important;
+  inset:auto!important;
+  float:none!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  transform:none!important;
+  opacity:1!important;
+  visibility:visible!important;
+  z-index:1!important;
+  overflow:hidden!important;
+  animation:processCardIn .65s ease-out both!important;
+}
+.process-section.work-process .process-grid>article:nth-child(2){animation-delay:.08s!important}
+.process-section.work-process .process-grid>article:nth-child(3){animation-delay:.16s!important}
+.process-section.work-process .process-grid>article:hover{transform:translateY(-6px)!important;z-index:2!important}
+.process-flow{cursor:default!important;pointer-events:none!important}
+.process-flow svg{display:none!important}
+@media(max-width:760px){
+ .process-section.work-process .process-grid{grid-template-columns:1fr!important}
+ .process-section.work-process .process-grid>article{min-height:245px!important}
+}

@@ -1,39 +1,60 @@
-# TechGlovia — free-to-start recruitment website
+# TechGlovia — global recruitment website
 
-A responsive corporate website for IT and non-IT recruitment across Canada. Brand contact details: Hr@techglovia.com and +1 9428888079.
+TechGlovia connects employers and candidates through IT and non-IT recruitment across Canada, the United States and the United Kingdom.
 
-## Important: free version limitations
+## Stack
+- React 18 + Vite
+- Supabase Postgres, Row Level Security and private Storage
+- Supabase Edge Functions for privileged administrator management
+- Vercel hosting and Git-based preview deployments
 
-This version can be hosted on a free static-hosting plan. Until a backend and a working company mailbox are configured, the candidate and employer forms use the visitor’s email app (`mailto:`) to prepare an email. Candidates must manually attach their resume before sending. The website does **not** upload/store resumes or submissions online in this mode. The address `Hr@techglovia.com` will receive messages only after you activate an email mailbox or forwarding for it. A domain purchase alone does not create an inbox.
-
-Do not advertise the forms as secure online uploads until a backend, access controls, retention rules and privacy notice are configured and tested. Do not request passport scans, government ID numbers, bank details or other unnecessary sensitive data.
-
-## Deploy on Vercel
-1. Push this project to the Git repository connected to your Vercel project.
-2. In Vercel, confirm the Root Directory is `techglovia-site` (the folder containing this `package.json`).
-3. Use the build command `npm run build` and output directory `dist` (Vercel usually detects Vite automatically).
-4. Deploy to production after reviewing the preview deployment.
-
-Keep any existing Vercel environment variables configured for Supabase. Do not expose Supabase service-role keys in frontend code.
-
-## Local preview (optional)
-
-Install Node.js 20 or newer. In the project folder run:
+## Local development
+Install Node.js 20 or newer, then run:
 
 ```bash
 npm install
 npm run dev
+npm run build
+npm run preview
 ```
 
-For a production build run `npm run build`; the generated site is in `dist/`.
+## Cloudflare Workers configuration
+The repository includes `wrangler.jsonc` for the `techglovia-website` Worker. Vite builds the site into `dist`, which Wrangler serves as Workers Static Assets. The `previews` block is required by the configured Cloudflare preview build command.
 
-## Upgrade later (not required now)
+## Vercel configuration
+The Vercel project is connected to this repository. Set the project root to the directory containing this `package.json`, use `npm run build`, and publish `dist`.
 
-To enable real online candidate registration, private resume uploads, job management and an admin dashboard, connect a backend such as Supabase and configure its database, storage bucket, authentication, row-level security and admin permissions. The included `supabase-schema.sql` is a starting point, not a substitute for a security review. Never expose a Supabase service-role key in frontend code.
+Required browser-safe environment variables:
+- `VITE_SUPABASE_URL`
+- `VITE_SUPABASE_ANON_KEY` (publishable/anon key only)
 
+Never place a Supabase service-role key in frontend code or Vercel variables prefixed with `VITE_`. The deployed `manage-admin-users` Edge Function uses the Supabase server-side service role environment variable internally.
 
-## Current published contact details
+## Main features
+- Responsive branded public website and recruitment service information
+- Job listings loaded from Supabase with text, category and market filters
+- Public candidate application form; candidates submit their details and resume without creating an account or password
+- Candidate resumes stored in a private bucket for administrator review
+- Employer hiring enquiry form
+- Admin portal at `/admin` for job management, candidate review, employer enquiries, device sessions, security activity and administrator invitations/revocation
+- Search metadata, Organization/EmploymentAgency structured data, sitemap and robots directives
+
+## Supabase security
+- Keep Row Level Security enabled on all application tables.
+- Anonymous candidate submissions may insert only candidate rows with `user_id IS NULL`.
+- Anonymous resume uploads are restricted to the `candidate-resumes/submissions/` path.
+- Resume files remain in the private `candidate-resumes` bucket. Do not add anonymous read access or make the bucket public.
+- Administrator accounts use `app_metadata.role = 'admin'`; never trust user-editable `user_metadata` for authorization.
+- The `manage-admin-users` Edge Function checks the caller's administrator role and active device-session record before listing, inviting or revoking administrators.
+- The Admin Portal tracks device sessions and audit events. Review RLS policies and storage policies before changing them.
+- Do not upload unnecessary sensitive identity or financial information.
+
+## Candidate application flow
+Candidates open **Submit Your Resume**, provide their contact and experience details, select a PDF, DOC or DOCX resume (maximum 5 MB), provide consent, and submit. No candidate account, password, email verification or candidate portal is required. The recruitment team reviews submissions through the administrator workflow.
+
+## Deployment workflow
+Changes on feature branches create Vercel Preview deployments. Review the preview and build output before merging to the production branch. Production deployments should only follow a successful preview and database/security review.
+
+## Contact
 - Email: Hr@techglovia.com
 - Phone: +1 9428888079
-- Office: 1200 Bay St. unit 1201, Toronto, ON M5R 2A5, Canada
-- Job listings are restricted to Canada. The Senior Java Developer opening is based in Canada; the supplied poster does not specify a more precise work location or employment type.

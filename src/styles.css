@@ -936,3 +936,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 @media(prefers-reduced-motion:reduce){
  .jobs-list .job-card,.job-save-btn,.job-saved-filter{animation:none!important;transition:none!important}
 }
+
+/* Keep upload and consent controls fully keyboard reachable */
+.upload-box{position:relative}
+.upload-box input{
+  display:block!important;position:absolute!important;width:1px!important;height:1px!important;padding:0!important;
+  margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important
+}
+.upload-box:focus-within{outline:3px solid rgba(48,166,190,.55);outline-offset:3px}
+.consent label{font-size:inherit;line-height:inherit;color:inherit;cursor:pointer}
+.consent .inline-link{font-size:inherit}

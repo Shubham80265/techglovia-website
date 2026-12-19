@@ -169,7 +169,7 @@ create policy "Admin registers own device session" on public.admin_sessions
   for insert to authenticated with check (
     user_id = (select auth.uid())
     and session_id = (select auth.jwt() ->> 'session_id')
-    and coalesce((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin', false)
+    and coalesce(((select auth.jwt()) -> 'app_metadata' ->> 'role') = 'admin', false)
   );
 create policy "Admin reads own session or all sessions" on public.admin_sessions
   for select to authenticated

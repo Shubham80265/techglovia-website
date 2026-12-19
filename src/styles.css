@@ -725,3 +725,19 @@ body{color:var(--ink);background:#fbfcfb}
 @media(prefers-reduced-motion:reduce){
  .hero:before,.hero-shape.one,.hero .eyebrow span,.hero h1 em,.hero-copy,.hero-visual,.hero-visual:before,.hero-visual:after,.hero .main-card,.hero-proof,.hero .float-stat,.hero .float-tag{animation:none!important;transition:none!important}
 }
+
+
+/* Hero actions: keep both primary choices obvious and resume CTA compact */
+.hero-actions{position:relative;z-index:2;gap:14px;margin-top:32px}
+.hero .hero-actions .btn{min-width:174px;justify-content:center;font-weight:700}
+.hero .hero-actions .btn.primary{min-width:208px}
+.hero-proof{max-width:390px;width:fit-content;min-height:74px;margin-top:27px;padding:12px 15px}
+.hero-proof>span{min-width:0}
+.hero-proof small{max-width:275px}
+.hero-submit{display:inline-flex;align-items:center;justify-content:center;gap:9px;width:auto;min-width:0;margin:12px 0 0 58px;padding:10px 16px;border:1px solid rgba(115,224,222,.48);border-radius:7px;background:linear-gradient(105deg,rgba(39,174,178,.22),rgba(117,137,230,.2));color:#e9fcff;font:700 12px/1.2 inherit;letter-spacing:.15px;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.12);transition:transform .22s ease,background .22s ease,border-color .22s ease,box-shadow .22s ease}
+.hero-submit svg{transition:transform .22s ease}
+.hero-submit:hover{transform:translateY(-2px);border-color:rgba(142,239,235,.85);background:linear-gradient(105deg,rgba(39,174,178,.38),rgba(117,137,230,.34));box-shadow:0 12px 26px rgba(28,170,187,.17)}
+.hero-submit:hover svg{transform:translateX(3px)}
+.hero-submit:focus-visible{outline:3px solid rgba(126,224,236,.55);outline-offset:3px}
+@media(max-width:760px){.hero-actions{gap:10px}.hero .hero-actions .btn,.hero .hero-actions .btn.primary{min-width:0;padding:13px 15px}.hero-proof{width:100%;max-width:390px}.hero-submit{margin-left:57px}}
+@media(prefers-reduced-motion:reduce){.hero-submit,.hero-submit svg{transition:none}}

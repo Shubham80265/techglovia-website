@@ -136,7 +136,7 @@ function App() {
     if (error) setNotice(error.message); else { setNotice('Thank you. Your recruitment enquiry has been received. Our team will get in touch.'); setEmployer({ name:'', company:'', email:'', phone:'', country:'Canada', staffing_area:'IT', hiring_type:'Permanent / Direct Hire', headcount:'', work_arrangement:'', start_date:'', roles:'', details:'', consent:false }); e.target.reset(); }
   }
 
-  const nav = [['home','Home'],['about','About Us'],['services','Services'],['jobs','Job Openings'],['candidate','Submit Resume'],['tracking','Track Application'],['employer','For Employers'],['contact','Contact'],['privacy','Privacy']];
+  const nav = [['home','Home'],['about','About'],['services','Services'],['jobs','Careers'],['contact','Contact']];
   const filteredJobs = jobs.filter(job => {
     const q = jobQuery.trim().toLowerCase();
     const searchable = [job.title,job.description,job.location,job.country,job.category,...(job.skills||[]).flat()].join(' ').toLowerCase();

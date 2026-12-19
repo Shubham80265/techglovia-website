@@ -1068,3 +1068,92 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  .process-section.work-process .process-grid{grid-template-columns:1fr!important}
  .process-section.work-process .process-grid>article{min-height:245px!important}
 }
+
+
+/* Match the homepage service panels to the premium recruitment-process cards. */
+.what-we-do .service-grid{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:22px!important;
+  align-items:stretch!important;
+  margin-top:38px!important;
+}
+.what-we-do .service-grid>.service-card-button{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+  min-width:0!important;min-height:300px!important;height:100%!important;
+  padding:30px!important;margin:0!important;
+  border:1px solid rgba(194,229,245,.24)!important;
+  border-radius:24px 24px 8px 24px!important;
+  color:#f7fbff!important;
+  box-shadow:0 22px 55px rgba(0,0,0,.20),inset 0 1px rgba(255,255,255,.14)!important;
+  backdrop-filter:blur(14px);
+  transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s,border-color .4s!important;
+  animation:serviceCardRise .7s ease both
+}
+.what-we-do .service-grid>.service-card-button:nth-child(2){animation-delay:.1s}
+.what-we-do .service-grid>.service-card-button:nth-child(3){animation-delay:.2s}
+.what-we-do .service-grid>.service-card-button:nth-child(1){background:linear-gradient(145deg,#0f5b69,#123852)!important}
+.what-we-do .service-grid>.service-card-button:nth-child(2){background:linear-gradient(145deg,#2a4677,#1f3158)!important}
+.what-we-do .service-grid>.service-card-button:nth-child(3){background:linear-gradient(145deg,#4f3e7e,#273057)!important}
+.what-we-do .service-grid>.service-card-button:before{
+  content:""!important;position:absolute!important;z-index:-1!important;
+  width:230px!important;height:230px!important;right:-100px!important;top:-125px!important;
+  border-radius:50%!important;opacity:1!important;
+  background:radial-gradient(circle,rgba(255,255,255,.2),rgba(255,255,255,.015) 68%)!important;
+  transition:transform .65s!important
+}
+.what-we-do .service-grid>.service-card-button:after{
+  content:""!important;position:absolute!important;left:30px!important;right:30px!important;
+  bottom:0!important;height:3px!important;
+  background:linear-gradient(90deg,#61e2cf,#75c9f2,#b9a6ff)!important;
+  transform:scaleX(.2)!important;transform-origin:left!important;transition:transform .45s!important
+}
+.what-we-do .service-grid>.service-card-button:hover{
+  transform:translateY(-9px)!important;
+  border-color:rgba(145,231,230,.68)!important;
+  box-shadow:0 30px 70px rgba(0,0,0,.3),0 0 30px rgba(82,211,211,.12)!important
+}
+.what-we-do .service-grid>.service-card-button:hover:before{transform:scale(1.45) translate(-8px,8px)!important}
+.what-we-do .service-grid>.service-card-button:hover:after,
+.what-we-do .service-grid>.service-card-button.active:after{transform:scaleX(1)!important}
+.what-we-do .service-grid>.service-card-button .service-icon{
+  display:grid!important;place-items:center!important;flex:0 0 auto!important;
+  width:54px!important;height:54px!important;margin:0 0 25px!important;
+  border-radius:16px!important;color:#082b43!important;
+  background:linear-gradient(135deg,#70e2d0,#8bd8ed 58%,#b7a6f4)!important;
+  box-shadow:0 10px 25px rgba(0,0,0,.2)!important
+}
+.what-we-do .service-grid>.service-card-button h3{
+  position:relative!important;z-index:1!important;
+  color:#fff!important;font:800 21px/1.25 Manrope,sans-serif!important;
+  letter-spacing:-.6px!important;margin:0 0 12px!important
+}
+.what-we-do .service-grid>.service-card-button p{
+  position:relative!important;z-index:1!important;
+  color:#d6e6f1!important;font-size:13px!important;line-height:1.85!important;
+  margin:0!important;max-width:360px!important
+}
+.what-we-do .service-grid>.service-card-button .service-arrow{
+  position:relative!important;z-index:1!important;
+  display:grid!important;place-items:center!important;
+  width:34px!important;height:34px!important;margin-top:auto!important;padding-top:0!important;
+  border:1px solid rgba(183,235,237,.28)!important;border-radius:50%!important;
+  color:#a7f0e7!important;background:rgba(255,255,255,.06)!important;
+  transition:transform .3s,background .3s!important
+}
+.what-we-do .service-grid>.service-card-button:hover .service-arrow{transform:translateX(4px)!important;background:rgba(255,255,255,.13)!important}
+.what-we-do .service-grid>.service-card-button.active{
+  border-color:#9aeee2!important;
+  box-shadow:0 0 0 2px rgba(109,226,211,.2),0 24px 55px rgba(8,34,59,.24)!important
+}
+.what-we-do .service-grid>.service-card-button.active .service-arrow{transform:rotate(90deg)!important}
+.what-we-do .service-grid>.service-card-button:focus-visible{outline:3px solid #9aeee2!important;outline-offset:4px!important}
+@keyframes serviceCardRise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px){
+ .what-we-do .service-grid{grid-template-columns:1fr!important;gap:16px!important}
+ .what-we-do .service-grid>.service-card-button{min-height:250px!important;padding:25px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .what-we-do .service-grid>.service-card-button,.what-we-do .service-grid>.service-card-button:before,.what-we-do .service-grid>.service-card-button:after,.what-we-do .service-grid>.service-card-button .service-arrow{animation:none!important;transition:none!important}
+}

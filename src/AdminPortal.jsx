@@ -5,6 +5,13 @@ import { Activity, BriefcaseBusiness, Clock3, Edit3, Eye, EyeOff, KeyRound, LogO
 function parseJwt(token) {
   try { return JSON.parse(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))); } catch { return {}; }
 }
+async function adminFunctionError(error,data) {
+  if (data?.error) return data.error;
+  if (error?.context && typeof error.context.json === 'function') {
+    try { const body = await error.context.clone().json(); if (body?.error) return body.error; } catch {}
+  }
+  return error?.message || 'The admin request could not be completed.';
+}
 function deviceInfo() {
   const ua = navigator.userAgent || '';
   const os = /Windows/i.test(ua) ? 'Windows' : /Mac OS/i.test(ua) ? 'macOS' : /Android/i.test(ua) ? 'Android' : /iPhone|iPad/i.test(ua) ? 'iOS' : /Linux/i.test(ua) ? 'Linux' : 'Unknown OS';
@@ -94,8 +101,8 @@ export default function AdminPortal() {
       }else{setJobMeta({});setJobHistory([]);}
     }
   },[user]);
-  const loadAdminUsers=useCallback(async()=>{if(user?.app_metadata?.role!=='admin')return;const {data,error}=await supabase.functions.invoke('manage-admin-users',{body:{action:'list'}});if(error||data?.error)setMessage(error?.message||data.error);else setAdminUsers(data?.users||[]);},[user]);
-  const inviteAdmin=async(e)=>{e.preventDefault();setBusy(true);const {data,error}=await supabase.functions.invoke('manage-admin-users',{body:{action:'invite',email:adminEmail,display_name:adminName}});if(error||data?.error)setMessage(error?.message||data.error);else{setMessage('Recruiter invitation sent to '+adminEmail+'. They will set their own password from the secure email.');setAdminEmail('');setAdminName('');await loadAdminUsers()}setBusy(false)};
+  const loadAdminUsers=useCallback(async()=>{if(user?.app_metadata?.role!=='admin')return;const {data,error}=await supabase.functions.invoke('manage-admin-users',{body:{action:'list'}});if(error||data?.error)setMessage(await adminFunctionError(error,data));else setAdminUsers(data?.users||[]);},[user]);
+  const inviteAdmin=async(e)=>{e.preventDefault();setBusy(true);const {data,error}=await supabase.functions.invoke('manage-admin-users',{body:{action:'invite',email:adminEmail,display_name:adminName}});if(error||data?.error)setMessage(await adminFunctionError(error,data));else{setMessage('Recruiter invitation sent to '+adminEmail+'. They will set their own password from the secure email.');setAdminEmail('');setAdminName('');await loadAdminUsers()}setBusy(false)};
   const revokeAdmin=async(id)=>{if(!window.confirm("Revoke this recruiter's access immediately?"))return;const {data,error}=await supabase.functions.invoke('manage-admin-users',{body:{action:'revoke',user_id:id}});if(error||data?.error)setMessage(error?.message||data.error);else{setMessage('Recruiter access revoked.');await loadAdminUsers()}};
   const reactivateAdmin=async(id)=>{if(!window.confirm("Restore this recruiter's login access?"))return;const {data,error}=await supabase.functions.invoke('manage-admin-users',{body:{action:'reactivate',user_id:id}});if(error||data?.error)setMessage(error?.message||data.error);else{setMessage('Recruiter access restored. They can sign in again.');await loadAdminUsers()}};
   const loadBusinessData=useCallback(async()=>{if(!supabase)return;const [{data:c,error:ce},{data:e,error:ee}]=await Promise.all([supabase.from('candidates').select('id,full_name,email,phone,location,country,recruitment_area,experience,desired_role,resume_path,created_at,application_ref,application_status,status_updated_at').order('created_at',{ascending:false}),supabase.from('employer_enquiries').select('*').order('created_at',{ascending:false})]);if(ce||ee)setMessage((ce||ee).message);setCandidates(c||[]);setEnquiries(e||[]);},[]);

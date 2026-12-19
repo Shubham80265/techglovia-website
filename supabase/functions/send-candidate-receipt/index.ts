@@ -44,7 +44,7 @@ Deno.serve(async (req: Request) => {
       auth: { persistSession: false, autoRefreshToken: false },
     });
     const { data: candidate, error: lookupError } = await supabase
-      .from("candidates").select("application_ref,email,tracking_token_hash")
+      .from("candidates").select("id,application_ref,email,tracking_token_hash")
       .eq("application_ref", reference).maybeSingle();
     if (lookupError) throw lookupError;
     if (!candidate || candidate.email.toLowerCase() !== email.toLowerCase()) {
@@ -54,6 +54,14 @@ Deno.serve(async (req: Request) => {
     const suppliedHash = Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
     if (suppliedHash !== candidate.tracking_token_hash) {
       return json(404, { error: "Application receipt could not be verified." });
+    }
+    const { error: secretStoreError } = await supabase.rpc("store_candidate_tracking_secret", {
+      p_candidate_id: candidate.id,
+      p_access_code: accessCode,
+    });
+    if (secretStoreError) {
+      console.error("Could not securely store candidate tracking code:", secretStoreError.message);
+      return json(503, { error: "The application was received, but its private tracking code could not be securely saved. Please contact support with your application reference." });
     }
     const safeReference = escapeHtml(reference);
     const safeCode = escapeHtml(accessCode);

@@ -87,6 +87,7 @@ function App() {
       if (error) throw error;
       // The database is the source of truth: deleted or unpublished jobs must never reappear from a local fallback list.
       setJobs(data || []);
+      setSavedJobIds(current => current.filter(id => (data || []).some(job => job.id === id)));
     } catch (error) {
       setJobLoadError('We could not load the latest openings. Please try again in a moment.');
     } finally { setJobsLoading(false); }
@@ -108,7 +109,12 @@ function App() {
     const resumeExtension = file.name.split('.').pop().toLowerCase();
     if (!['pdf','doc','docx'].includes(resumeExtension)) return setNotice('Please upload a PDF, DOC or DOCX file.');
     const expectedMime = { pdf:'application/pdf', doc:'application/msword', docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document' }[resumeExtension];
-    if (file.type && file.type !== expectedMime) return setNotice('The selected file type does not match its file extension. Please choose a valid resume file.');
+    if (file.type && file.type !== expectedMime && file.type !== 'application/octet-stream') return setNotice('The selected file type does not match its file extension. Please choose a valid resume file.');
+    const signature = new Uint8Array(await file.slice(0, 8).arrayBuffer());
+    const isPdf = resumeExtension === 'pdf' && new TextDecoder().decode(signature.slice(0, 5)) === '%PDF-';
+    const isDoc = resumeExtension === 'doc' && [0xd0,0xcf,0x11,0xe0,0xa1,0xb1,0x1a,0xe1].every((byte,index)=>signature[index]===byte);
+    const isDocx = resumeExtension === 'docx' && signature[0] === 0x50 && signature[1] === 0x4b;
+    if (!isPdf && !isDoc && !isDocx) return setNotice('The selected file does not appear to be a valid PDF, DOC or DOCX document.');
     if (!supabase) {
       const body = [
         'Candidate registration for TechGlovia', '',
@@ -180,8 +186,8 @@ function App() {
   }).sort((a,b) => jobSort === 'title' ? a.title.localeCompare(b.title) : new Date(b.created_at || 0) - new Date(a.created_at || 0));
   return <>
     <header className="header"><div className="container nav-wrap"><button className="brand" onClick={()=>go('home')} aria-label="TechGlovia home"><img className="brand-logo" src="/techglovia-brand.webp" alt="TechGlovia Global Talent" /><span className="brand-tagline">GLOBAL TALENT. FUTURE-READY TEAMS.</span></button>
-      <button className="menu-btn" onClick={()=>setMobileOpen(!mobileOpen)} aria-label="Toggle menu">{mobileOpen?<X/>:<Menu/>}</button>
-      <nav className={mobileOpen?'nav open':'nav'}>{nav.map(([id,label])=><button key={id} className={active===id?'nav-link selected':'nav-link'} onClick={()=>go(id)}>{label}</button>)}<button className="nav-cta" onClick={()=>go('employer')}>Hire Talent <ArrowRight size={16}/></button></nav>
+      <button className="menu-btn" onClick={()=>setMobileOpen(!mobileOpen)} aria-label="Toggle menu" aria-expanded={mobileOpen} aria-controls="primary-navigation">{mobileOpen?<X/>:<Menu/>}</button>
+      <nav id="primary-navigation" className={mobileOpen?'nav open':'nav'}>{nav.map(([id,label])=><button key={id} className={active===id?'nav-link selected':'nav-link'} aria-current={active===id?'page':undefined} onClick={()=>go(id)}>{label}</button>)}<button className="nav-cta" onClick={()=>go('employer')}>Hire Talent <ArrowRight size={16}/></button></nav>
     </div></header>
     {active==='home' && <>
       <section className="hero page-enter"><div className="hero-shape one"></div><div className="container hero-grid"><div className="hero-copy"><div className="eyebrow"><span></span> GLOBAL TALENT · CANADA, UNITED STATES</div><h1>Your next chapter starts with the right <em>opportunity.</em></h1><p className="hero-lead">TechGlovia brings together talent acquisition, workforce support and technology services for organizations operating across Canada and the United States. We help employers address hiring needs and explore practical technology solutions.</p><div className="hero-actions"><button className="btn primary" onClick={()=>go('jobs')}>Explore opportunities <ArrowRight size={17}/></button><button className="btn secondary" onClick={()=>go('employer')}>For employers</button></div><button type="button" className="hero-proof" onClick={()=>go('candidate')} aria-label="Submit your resume — no candidate account needed"><span className="proof-icon"><Globe2 size={19}/></span><span><b>Your skills. Your next move.</b><small>One simple resume submission. No candidate account needed.</small></span><ArrowRight className="proof-arrow" size={17}/></button></div><div className="hero-visual"><div className="visual-card main-card"><div className="visual-top"><span className="visual-dot"></span><span className="visual-dot"></span><span className="visual-dot"></span><label>Talent connection</label></div><div className="visual-illustration"><div className="orbit orbit-a"></div><div className="orbit orbit-b"></div><div className="person person-a"><div className="head"></div><div className="body"></div></div><div className="person person-b"><div className="head"></div><div className="body"></div></div><div className="connection"><Users size={27}/></div><div className="float-tag tag-one"><CheckCircle2 size={15}/> Right fit</div><div className="float-tag tag-two"><BriefcaseBusiness size={15}/> New opportunity</div></div><div className="visual-footer"><span>Talent</span><div className="progress"><i></i></div><span>Opportunity</span></div></div><div className="float-stat"><strong>IT + Non-IT</strong><small>Recruitment focus</small></div><div className="hero-square"></div></div></div></section>

@@ -32,12 +32,18 @@ Never place a Supabase service-role key in frontend code or Vercel variables pre
 
 ## Main features
 - Responsive branded public website and recruitment service information
-- Job listings loaded from Supabase with text, category and market filters
+- Job listings loaded from Supabase with text, category and market filters, plus locally saved roles
 - Public candidate application form; candidates submit their details and resume without creating an account or password
 - Candidate resumes stored in a private bucket for administrator review
 - Employer hiring enquiry form
 - Admin portal at `/admin` for job management, candidate review, employer enquiries, device sessions, security activity and administrator invitations/revocation
 - Search metadata, Organization/EmploymentAgency structured data, sitemap and robots directives
+- Browser history navigation, accessible form controls and page-specific metadata
+
+## Supabase setup
+- `supabase-schema.sql` is the current bootstrap schema for a **new** Supabase project. Review it before use.
+- For an existing project, do not rerun the bootstrap file blindly. Inspect the live schema and migration history first, then apply a reviewed migration.
+- Candidate submissions intentionally use `user_id IS NULL`; the resume bucket remains private and anonymous uploads are restricted to `candidate-resumes/submissions/`.
 
 ## Supabase security
 - Keep Row Level Security enabled on all application tables.
@@ -56,5 +62,5 @@ Candidates open **Submit Your Resume**, provide their contact and experience det
 Changes on feature branches create Vercel Preview deployments. Review the preview and build output before merging to the production branch. Production deployments should only follow a successful preview and database/security review.
 
 ## Contact
-- Email: hr@techglovia.com
+- Email: info@techglovia.com
 - Phone: +1 9428888079

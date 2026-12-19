@@ -120,7 +120,7 @@ function App() {
         'Employer recruitment enquiry for TechGlovia', '',
         `Contact name: ${employer.name}`, `Company: ${employer.company}`,
         `Business email: ${employer.email}`, `Phone: ${employer.phone}`,
-        `Hiring location: ${employer.country}`, `Hiring type: ${employer.hiring_type}`,
+        `Hiring location: ${employer.country}`, `Recruitment area: ${employer.staffing_area}`, `Hiring type: ${employer.hiring_type}`, `Number of openings: ${employer.headcount || 'Not specified'}`, `Work arrangement: ${employer.work_arrangement || 'Not specified'}`, `Target start date: ${employer.start_date || 'Not specified'}`,
         `Roles / skills needed: ${employer.roles}`, '',
         `Requirements: ${employer.details}`, '',
         'I consent to being contacted about this recruitment enquiry.'

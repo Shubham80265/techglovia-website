@@ -109,7 +109,7 @@ set search_path = ''
 set row_security = off
 as $$
   select
-    coalesce((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin', false)
+    coalesce(((select auth.jwt()) -> 'app_metadata' ->> 'role') = 'admin', false)
     and exists (
       select 1 from public.admin_sessions s
       where s.user_id = (select auth.uid())

@@ -878,3 +878,61 @@ body{color:var(--ink);background:#fbfcfb}
  .home-service-details,.home-service-details:after,.process-grid article,.process-grid article:before,
  .process-grid article:after,.about-panel,.contact-card,.job-card{animation:none!important;transition:none!important}
 }
+
+
+/* Candidate experience upgrades: saved roles, clear states and keyboard-first controls */
+.jobs-toolbar{
+  max-width:900px;margin:0 auto 20px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;
+  padding:15px;border:1px solid rgba(139,174,199,.22);border-radius:18px 7px 18px 18px;
+  background:linear-gradient(135deg,rgba(248,252,255,.96),rgba(242,248,252,.9));
+  box-shadow:0 12px 32px rgba(15,43,78,.045)
+}
+.jobs-toolbar input{flex:1 1 250px;min-width:190px}
+.jobs-toolbar input,.jobs-toolbar select{
+  min-height:44px;padding:11px 13px;border:1px solid #dbe6ee;border-radius:10px;
+  color:#28435e;background:#fff;font-size:12px;outline:none;transition:border-color .2s,box-shadow .2s
+}
+.jobs-toolbar input:focus,.jobs-toolbar select:focus{border-color:#55b8c5;box-shadow:0 0 0 3px rgba(75,190,199,.13)}
+.job-saved-filter{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 14px;
+  border:1px solid rgba(61,160,174,.28);border-radius:999px;background:#fff;color:#286b7b;
+  font-size:11px;font-weight:800;transition:transform .2s,background .2s,border-color .2s
+}
+.job-saved-filter:hover{transform:translateY(-2px);border-color:#64c6c7}
+.job-saved-filter.active{color:#fff;background:linear-gradient(110deg,#126b78,#287da1 65%,#716fc0);border-color:transparent;box-shadow:0 8px 22px rgba(28,115,139,.2)}
+.job-saved-filter span{display:grid;place-items:center;min-width:21px;height:21px;padding:0 5px;border-radius:99px;background:rgba(42,151,162,.12);font-size:10px}
+.job-saved-filter.active span{background:rgba(255,255,255,.2)}
+.jobs-result-count{max-width:900px;margin:0 auto 13px;color:#8192a2;font-size:11px;font-weight:700;letter-spacing:.2px}
+.job-card{position:relative;align-items:flex-start}
+.job-card>div:first-child{flex:1;min-width:0}
+.job-card-topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.job-save-btn{
+  display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:6px 11px;
+  border:1px solid rgba(95,159,181,.25);border-radius:999px;background:#f7fbfd;color:#58758b;
+  font-size:10px;font-weight:800;transition:all .22s
+}
+.job-save-btn:hover{transform:translateY(-2px);border-color:#62b9c2;color:#187e8c;background:#effafb}
+.job-save-btn[aria-pressed="true"]{color:#176f77;border-color:rgba(56,173,166,.35);background:linear-gradient(100deg,#e9fbf6,#edf8ff)}
+.jobs-load-error{max-width:900px;margin:18px auto;padding:16px 18px;border:1px solid #f0d5c9;border-radius:14px;background:#fff8f4;color:#8b4c35;font-size:12px}
+.jobs-load-error button{margin-left:10px;padding:7px 12px;border:0;border-radius:99px;background:#8b4c35;color:white;font-size:11px;font-weight:700}
+.jobs-list .job-card{animation:jobCardIn .55s cubic-bezier(.2,.75,.25,1) both}
+.jobs-list .job-card:nth-child(2){animation-delay:.05s}
+.jobs-list .job-card:nth-child(3){animation-delay:.1s}
+.jobs-list .job-card:nth-child(4){animation-delay:.15s}
+.empty-state{border:1px solid rgba(134,177,197,.18);border-radius:22px 8px 22px 22px;background:radial-gradient(circle at 100% 0%,rgba(85,197,204,.12),transparent 38%),linear-gradient(145deg,#f7fbff,#f0f7fa);box-shadow:0 18px 45px rgba(12,42,75,.05)}
+.inline-link{display:inline;border:0;padding:0;background:none;color:#1685a5;text-decoration:underline;text-underline-offset:2px;font:inherit;font-weight:700}
+.inline-link:hover{color:#0d5f79}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:3px solid rgba(48,166,190,.55);outline-offset:3px
+}
+@keyframes jobCardIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px){
+ .jobs-toolbar{padding:12px;border-radius:16px 7px 16px 16px}
+ .jobs-toolbar input{flex-basis:100%;min-width:0}
+ .jobs-toolbar select{flex:1 1 30%;min-width:0}
+ .job-saved-filter{flex:1 1 100%}
+ .job-card-topline{align-items:flex-start}
+}
+@media(prefers-reduced-motion:reduce){
+ .jobs-list .job-card,.job-save-btn,.job-saved-filter{animation:none!important;transition:none!important}
+}

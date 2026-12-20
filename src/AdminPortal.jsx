@@ -148,7 +148,7 @@ export default function AdminPortal() {
   async function manageCandidateCode(candidateId,action){
     setBusy(true);setMessage(action==='regenerate'?'Generating a new private access code…':'Retrieving the saved private access code…');
     try {
-      const {data,error}=await supabase.functions.invoke('manage-candidate-record',{body:{candidate_id:candidateId,action}});
+      const {data,error}=await supabase.functions.invoke(window.location.hostname.endsWith('.vercel.app')?'preview-manage-candidate-record':'manage-candidate-record',{body:{candidate_id:candidateId,action}});
       if(error||data?.error){
         setMessage(await adminFunctionError(error,data));
         return;
@@ -170,7 +170,7 @@ export default function AdminPortal() {
     if(confirmation===null)return;
     if(!c.application_ref||confirmation.trim()!==c.application_ref){setMessage('Deletion cancelled: the application reference did not match.');return;}
     setBusy(true);setMessage('');
-    const {data,error}=await supabase.functions.invoke('manage-candidate-record',{body:{candidate_id:c.id,action:'delete',confirmation:confirmation.trim()}});
+    const {data,error}=await supabase.functions.invoke(window.location.hostname.endsWith('.vercel.app')?'preview-manage-candidate-record':'manage-candidate-record',{body:{candidate_id:c.id,action:'delete',confirmation:confirmation.trim()}});
     if(error||data?.error)setMessage(await adminFunctionError(error,data));
     else{setCandidates(rows=>rows.filter(row=>row.id!==c.id));setCandidateCodes(rows=>{const next={...rows};delete next[c.id];return next;});setMessage('Candidate details and private resume deleted.');}
     setBusy(false);

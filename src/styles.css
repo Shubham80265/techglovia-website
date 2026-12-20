@@ -1438,3 +1438,88 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   .admin-login-card .admin-wordmark{margin-bottom:27px;padding-bottom:21px}
   .admin-login-card .admin-wordmark img{width:min(100%,300px);max-height:90px}
 }
+
+
+/* Professional corporate footer refinement — static, restrained and consistent */
+.footer-immersive{
+  background:#102b46!important;
+  background-image:none!important;
+  animation:none!important;
+  color:#d5e0eb;
+  padding-top:58px;
+}
+.footer-backdrop{
+  display:none!important;
+  opacity:0!important;
+  animation:none!important;
+}
+.footer-immersive .footer-main{padding-bottom:38px}
+.footer-immersive .footer-identity,
+.footer-immersive .footer-nav-column{animation:none!important}
+.footer-immersive .footer-identity p,
+.footer-column-intro{color:#bdcad7!important}
+.footer-nav-column h4{
+  color:#fff!important;
+  background:none!important;
+  -webkit-text-fill-color:#fff!important;
+  animation:none!important;
+  letter-spacing:1.15px;
+  font-size:13px;
+}
+.footer-nav-column h4:after{
+  width:30px!important;
+  height:2px!important;
+  margin-top:10px!important;
+  background:#6f9fbe!important;
+  animation:none!important;
+}
+.footer-nav-column>button,
+.footer-nav-column>a{
+  color:#d1dce7!important;
+  font-size:12px!important;
+  padding:5px 0!important;
+  transform:none!important;
+  transition:color .18s ease!important;
+}
+.footer-nav-column>button:before,
+.footer-nav-column>a:before{display:none!important}
+.footer-nav-column>button svg,
+.footer-nav-column>a svg{
+  color:#9eb6ca!important;
+  opacity:1!important;
+  transition:none!important;
+}
+.footer-nav-column>button:hover,
+.footer-nav-column>a:hover,
+.footer-immersive .footer-contact>a:hover{
+  color:#fff!important;
+  transform:none!important;
+}
+.footer-nav-column>button:hover svg,
+.footer-nav-column>a:hover svg{transform:none!important;color:#fff!important}
+.footer-immersive .footer-address>svg{color:#9eb6ca!important}
+.footer-social{
+  margin-top:19px!important;
+  padding:9px 13px!important;
+  border:1px solid rgba(205,220,234,.32)!important;
+  border-radius:6px!important;
+  background:transparent!important;
+  color:#e2eaf1!important;
+  box-shadow:none!important;
+  transform:none!important;
+  transition:background .18s ease,border-color .18s ease!important;
+}
+.footer-social:after{display:none!important;animation:none!important}
+.footer-social:hover{
+  background:rgba(255,255,255,.07)!important;
+  border-color:rgba(220,233,244,.62)!important;
+  color:#fff!important;
+  transform:none!important;
+}
+.footer-immersive .footer-bottom{
+  border-color:rgba(205,220,234,.2)!important;
+  color:#aebdcb!important;
+}
+@media(prefers-reduced-motion:reduce){
+  .footer-immersive,.footer-immersive *{animation:none!important;transition:none!important}
+}

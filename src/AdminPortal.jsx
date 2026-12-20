@@ -25,7 +25,7 @@ const toLines = value => Array.isArray(value) ? value.join('\n') : (value || '')
 export default function AdminPortal() {
   const [user,setUser]=useState(null), [sessionId,setSessionId]=useState(''), [authLoading,setAuthLoading]=useState(true);
   const [loginId,setLoginId]=useState(''), [password,setPassword]=useState(''), [newPassword,setNewPassword]=useState('');
-  const [forgot,setForgot]=useState(false), [resetMode,setResetMode]=useState(new URLSearchParams(window.location.search).get('reset')==='1');
+  const [forgot,setForgot]=useState(false), [resetMode,setResetMode]=useState(new URLSearchParams(window.location.search).get('reset')==='1'), [recoveryReady,setRecoveryReady]=useState(sessionStorage.getItem('techglovia_password_recovery')==='1');
   const [message,setMessage]=useState(''), [busy,setBusy]=useState(false), [tab,setTab]=useState('jobs');
   const [jobs,setJobs]=useState([]), [sessions,setSessions]=useState([]), [events,setEvents]=useState([]), [candidates,setCandidates]=useState([]), [enquiries,setEnquiries]=useState([]), [adminUsers,setAdminUsers]=useState([]), [adminEmail,setAdminEmail]=useState(''), [adminName,setAdminName]=useState(''), [jobMeta,setJobMeta]=useState({}), [jobHistory,setJobHistory]=useState([]);
   const [job,setJob]=useState(blankJob), [editing,setEditing]=useState(null), [showForm,setShowForm]=useState(false);
@@ -75,9 +75,10 @@ export default function AdminPortal() {
     if (!supabase) { setAuthLoading(false); setMessage('Supabase is not configured. Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in Vercel.'); return; }
     const {data:{subscription}}=supabase.auth.onAuthStateChange((event,s)=>{
       setAuthLoading(false);
-      if(event==='PASSWORD_RECOVERY') setResetMode(true);
+      if(event==='PASSWORD_RECOVERY' && s){sessionStorage.setItem('techglovia_password_recovery','1');setRecoveryReady(true);setResetMode(true);}
+      if(event==='INITIAL_SESSION' && s && sessionStorage.getItem('techglovia_password_recovery')==='1') setRecoveryReady(true);
       if(s && ['SIGNED_IN','TOKEN_REFRESHED','INITIAL_SESSION','PASSWORD_RECOVERY'].includes(event)) setTimeout(()=>registerSession(s),0);
-      if(!s && event==='SIGNED_OUT'){setUser(null);setSessionId('');}
+      if(!s && event==='SIGNED_OUT'){setUser(null);setSessionId('');setRecoveryReady(false);sessionStorage.removeItem('techglovia_password_recovery');}
     });
     return ()=>subscription.unsubscribe();
   },[registerSession]);
@@ -182,9 +183,15 @@ export default function AdminPortal() {
   }
   async function saveNewPassword(e){
     e.preventDefault();if(newPassword.length<12){setMessage('Use at least 12 characters for the new password.');return;}
-    setBusy(true);const {error}=await supabase.auth.updateUser({password:newPassword});
+    setBusy(true);setMessage('');
+    const {data:sessionData,error:sessionError}=await supabase.auth.getSession();
+    if(sessionError || !sessionData?.session || !recoveryReady){
+      sessionStorage.removeItem('techglovia_password_recovery');setRecoveryReady(false);setResetMode(false);
+      setMessage('Your password reset session is missing or expired. Request a fresh password link and open it in the same browser.');setBusy(false);return;
+    }
+    const {error}=await supabase.auth.updateUser({password:newPassword});
     setMessage(error?'Password update failed: '+error.message:'Password updated. You can continue to the admin portal.');
-    if(!error){await audit('password_reset_completed');setResetMode(false);setForgot(false);setNewPassword('');}
+    if(!error){await audit('password_reset_completed');sessionStorage.removeItem('techglovia_password_recovery');setRecoveryReady(false);setResetMode(false);setForgot(false);setNewPassword('');}
     setBusy(false);
   }
   async function signOut(){
@@ -225,7 +232,8 @@ export default function AdminPortal() {
 
   if(authLoading) return <div className="admin-screen"><div className="admin-login-card">Loading secure admin portal…</div></div>;
   if(!supabase) return <div className="admin-screen"><div className="admin-login-card"><ShieldAlert/><h1>Admin portal unavailable</h1><p>{message}</p><a href="/">Return to TechGlovia</a></div></div>;
-  if(resetMode) return <div className="admin-screen"><form className="admin-login-card" onSubmit={saveNewPassword}><Shield/><h1>Set a new password</h1><p>Choose a strong password for your TechGlovia team account.</p><label>New password<input type="password" minLength="12" autoComplete="new-password" value={newPassword} onChange={e=>setNewPassword(e.target.value)} required/></label>{message&&<div className="admin-message">{message}</div>}<button className="admin-primary" disabled={busy}>{busy?'Updating…':'Update password'}</button></form></div>;
+  if(resetMode && !recoveryReady) return <div className="admin-screen"><div className="admin-login-card"><ShieldAlert/><h1>Reset link not verified</h1><p>This page does not have an active password-recovery session. Open the latest reset link from your email in this browser, or return to sign in and request a fresh link.</p>{message&&<div className="admin-message">{message}</div>}<button type="button" className="admin-primary" onClick={()=>{setResetMode(false);setForgot(true);setMessage('Enter your work email to request a fresh password reset link.');}}>Request a new reset link</button></div></div>;
+  if(resetMode && recoveryReady) return <div className="admin-screen"><form className="admin-login-card" onSubmit={saveNewPassword}><Shield/><h1>Set a new password</h1><p>Choose a strong password for your TechGlovia team account.</p><label>New password<input type="password" minLength="12" autoComplete="new-password" value={newPassword} onChange={e=>setNewPassword(e.target.value)} required/></label>{message&&<div className="admin-message">{message}</div>}<button className="admin-primary" disabled={busy}>{busy?'Updating…':'Update password'}</button></form></div>;
   if(!user || !sessionId) return <div className="admin-screen"><form className="admin-login-card" onSubmit={forgot?sendReset:signIn}><a className="admin-wordmark" href="/"><img src="/techglovia-brand.webp" alt="TechGlovia"/></a><div className="admin-lock"><Shield size={24}/></div><h1>{forgot?'Reset your password':'Team sign in'}</h1><p>{forgot?'Enter your administrator email and we will send a secure reset link.':'Sign in with your authorized TechGlovia team credentials.'}</p><label>Work email (login ID)<input type="email" autoComplete="username" value={loginId} onChange={e=>setLoginId(e.target.value)} required/></label>{!forgot&&<label>Password<div className="admin-password"><input type={showPassword?'text':'password'} autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} required/><button type="button" onClick={()=>setShowPassword(!showPassword)}>{showPassword?<EyeOff size={17}/>:<Eye size={17}/>}</button></div></label>}{message&&<div className="admin-message">{message}</div>}<button className="admin-primary" disabled={busy}>{busy?'Please wait…':forgot?'Send reset link':'Sign in securely'}</button><button type="button" className="admin-text-button" onClick={()=>{setForgot(!forgot);setMessage('');}}>{forgot?'Back to sign in':'Forgot password?'}</button><a className="admin-back" href="/">← Back to website</a></form></div>;
 
   return <div className="admin-layout">

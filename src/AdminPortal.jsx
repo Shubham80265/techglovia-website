@@ -25,7 +25,7 @@ const toLines = value => Array.isArray(value) ? value.join('\n') : (value || '')
 export default function AdminPortal() {
   const [user,setUser]=useState(null), [sessionId,setSessionId]=useState(''), [authLoading,setAuthLoading]=useState(true);
   const [loginId,setLoginId]=useState(''), [password,setPassword]=useState(''), [newPassword,setNewPassword]=useState('');
-  const [forgot,setForgot]=useState(false), [resetMode,setResetMode]=useState(new URLSearchParams(window.location.search).get('reset')==='1'), [recoveryReady,setRecoveryReady]=useState(sessionStorage.getItem('techglovia_password_recovery')==='1');
+  const [forgot,setForgot]=useState(false), [resetMode,setResetMode]=useState(new URLSearchParams(window.location.search).get('reset')==='1'), [recoveryReady,setRecoveryReady]=useState(sessionStorage.getItem('techglovia_password_recovery')==='1'), [recoveryProcessing,setRecoveryProcessing]=useState(new URLSearchParams(window.location.search).has('token_hash'));
   const [message,setMessage]=useState(''), [busy,setBusy]=useState(false), [tab,setTab]=useState('jobs');
   const [jobs,setJobs]=useState([]), [sessions,setSessions]=useState([]), [events,setEvents]=useState([]), [candidates,setCandidates]=useState([]), [enquiries,setEnquiries]=useState([]), [adminUsers,setAdminUsers]=useState([]), [adminEmail,setAdminEmail]=useState(''), [adminName,setAdminName]=useState(''), [jobMeta,setJobMeta]=useState({}), [jobHistory,setJobHistory]=useState([]);
   const [job,setJob]=useState(blankJob), [editing,setEditing]=useState(null), [showForm,setShowForm]=useState(false);
@@ -82,6 +82,32 @@ export default function AdminPortal() {
     });
     return ()=>subscription.unsubscribe();
   },[registerSession]);
+
+  useEffect(()=>{
+    if(!supabase) return;
+    const params=new URLSearchParams(window.location.search);
+    const tokenHash=params.get('token_hash');
+    const type=params.get('type');
+    if(!tokenHash || type!=='recovery') return;
+    let active=true;
+    setRecoveryProcessing(true);setResetMode(true);
+    (async()=>{
+      const {data,error}=await supabase.auth.verifyOtp({token_hash:tokenHash,type:'recovery'});
+      if(!active)return;
+      if(error || !data?.session){
+        setRecoveryReady(false);sessionStorage.removeItem('techglovia_password_recovery');
+        setMessage('This password reset link is invalid, expired, or already used. Request a fresh link.');
+      } else {
+        sessionStorage.setItem('techglovia_password_recovery','1');setRecoveryReady(true);setResetMode(true);
+        setMessage('Your reset link is verified. Choose a new password.');
+      }
+      params.delete('token_hash');params.delete('type');
+      const query=params.toString();
+      window.history.replaceState({},document.title,window.location.pathname+(query?'?'+query:''));
+      setRecoveryProcessing(false);
+    })();
+    return ()=>{active=false;};
+  },[]);
 
   const isOwner=user?.app_metadata?.role==='admin';
   const loadJobs=useCallback(async()=>{
@@ -232,6 +258,7 @@ export default function AdminPortal() {
 
   if(authLoading) return <div className="admin-screen"><div className="admin-login-card">Loading secure admin portal…</div></div>;
   if(!supabase) return <div className="admin-screen"><div className="admin-login-card"><ShieldAlert/><h1>Admin portal unavailable</h1><p>{message}</p><a href="/">Return to TechGlovia</a></div></div>;
+  if(resetMode && recoveryProcessing) return <div className="admin-screen"><div className="admin-login-card"><Shield/><h1>Verifying reset link…</h1><p>Please wait while we securely verify your password reset link.</p></div></div>;
   if(resetMode && !recoveryReady) return <div className="admin-screen"><div className="admin-login-card"><ShieldAlert/><h1>Reset link not verified</h1><p>This page does not have an active password-recovery session. Open the latest reset link from your email in this browser, or return to sign in and request a fresh link.</p>{message&&<div className="admin-message">{message}</div>}<button type="button" className="admin-primary" onClick={()=>{setResetMode(false);setForgot(true);setMessage('Enter your work email to request a fresh password reset link.');}}>Request a new reset link</button></div></div>;
   if(resetMode && recoveryReady) return <div className="admin-screen"><form className="admin-login-card" onSubmit={saveNewPassword}><Shield/><h1>Set a new password</h1><p>Choose a strong password for your TechGlovia team account.</p><label>New password<input type="password" minLength="12" autoComplete="new-password" value={newPassword} onChange={e=>setNewPassword(e.target.value)} required/></label>{message&&<div className="admin-message">{message}</div>}<button className="admin-primary" disabled={busy}>{busy?'Updating…':'Update password'}</button></form></div>;
   if(!user || !sessionId) return <div className="admin-screen"><form className="admin-login-card" onSubmit={forgot?sendReset:signIn}><a className="admin-wordmark" href="/"><img src="/techglovia-brand.webp" alt="TechGlovia"/></a><div className="admin-lock"><Shield size={24}/></div><h1>{forgot?'Reset your password':'Team sign in'}</h1><p>{forgot?'Enter your administrator email and we will send a secure reset link.':'Sign in with your authorized TechGlovia team credentials.'}</p><label>Work email (login ID)<input type="email" autoComplete="username" value={loginId} onChange={e=>setLoginId(e.target.value)} required/></label>{!forgot&&<label>Password<div className="admin-password"><input type={showPassword?'text':'password'} autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} required/><button type="button" onClick={()=>setShowPassword(!showPassword)}>{showPassword?<EyeOff size={17}/>:<Eye size={17}/>}</button></div></label>}{message&&<div className="admin-message">{message}</div>}<button className="admin-primary" disabled={busy}>{busy?'Please wait…':forgot?'Send reset link':'Sign in securely'}</button><button type="button" className="admin-text-button" onClick={()=>{setForgot(!forgot);setMessage('');}}>{forgot?'Back to sign in':'Forgot password?'}</button><a className="admin-back" href="/">← Back to website</a></form></div>;

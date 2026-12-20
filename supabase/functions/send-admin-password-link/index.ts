@@ -6,6 +6,7 @@ const allowedOrigins = new Set([
   "https://techglovia-website-1jjibx7c9-shubh-6c95.vercel.app",
   "https://techglovia-website-git-recovery-restore-produ-2939d8-shubh-6c95.vercel.app",
   "https://techglovia-website-18reoyu5g-shubh-6c95.vercel.app",
+  "https://techglovia-website-gdhmdavdd-shubh-6c95.vercel.app",
 ]);
 const corsFor = (origin: string) => ({
   "Access-Control-Allow-Origin": origin,

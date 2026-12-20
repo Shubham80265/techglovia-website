@@ -6,8 +6,9 @@ const allowedOrigins = new Set([
   "https://techglovia-website-git-recovery-restore-produ-2939d8-shubh-6c95.vercel.app",
   "https://techglovia-website-18reoyu5g-shubh-6c95.vercel.app"
 ]);
+const isAllowedOrigin = (origin: string) => allowedOrigins.has(origin) || /^https:\/\/techglovia-website-[a-z0-9-]+-shubh-6c95\\.vercel\\.app$/.test(origin);
 const corsFor = (origin: string) => ({
-  "Access-Control-Allow-Origin": allowedOrigins.has(origin) ? origin : "https://www.techglovia.com",
+  "Access-Control-Allow-Origin": isAllowedOrigin(origin) ? origin : "https://www.techglovia.com",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
   "Vary": "Origin"
@@ -18,7 +19,7 @@ const hex=(bytes:Uint8Array)=>Array.from(bytes,b=>b.toString(16).padStart(2,"0")
 Deno.serve(async(req)=>{
  const origin=req.headers.get("origin")||"";
  if(req.method==="OPTIONS")return new Response("ok",{status:200,headers:corsFor(origin)});
- if(!allowedOrigins.has(origin))return new Response("Forbidden",{status:403,headers:corsFor(origin)});
+ if(!isAllowedOrigin(origin))return new Response("Forbidden",{status:403,headers:corsFor(origin)});
  if(req.method!=="POST")return json({error:"Method not allowed"},405,origin);
  const auth=req.headers.get("Authorization")||"", token=auth.replace(/^Bearer\s+/i,"");
  if(!token)return json({error:"Authentication required"},401,origin);

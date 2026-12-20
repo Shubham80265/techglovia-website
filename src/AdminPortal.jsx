@@ -103,7 +103,17 @@ export default function AdminPortal() {
   },[user]);
   const loadAdminUsers=useCallback(async()=>{if(user?.app_metadata?.role!=='admin')return;const {data,error}=await supabase.functions.invoke('manage-admin-users',{body:{action:'list'}});if(error||data?.error)setMessage(await adminFunctionError(error,data));else setAdminUsers(data?.users||[]);},[user]);
   const inviteAdmin=async(e)=>{e.preventDefault();setBusy(true);const {data,error}=await supabase.functions.invoke('manage-admin-users',{body:{action:'invite',email:adminEmail,display_name:adminName}});if(error||data?.error)setMessage(await adminFunctionError(error,data));else{setMessage('Recruiter invitation sent to '+adminEmail+'. They will set their own password from the secure email.');setAdminEmail('');setAdminName('');await loadAdminUsers()}setBusy(false)};
-  async function sendRecruiterPasswordLink(email){setBusy(true);setMessage('');const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:'https://www.techglovia.com/admin?reset=1'});setMessage(error?'Could not send password setup link: '+error.message:'Password setup/reset email sent to '+email+'. The recruiter will create their own password using the secure link.');setBusy(false);}
+  async function sendRecruiterPasswordLink(email){
+    setBusy(true);setMessage('Generating a secure password link and sending it through Zoho…');
+    try {
+      const {data,error}=await supabase.functions.invoke('send-admin-password-link',{body:{email}});
+      if(error||data?.error) setMessage(await adminFunctionError(error,data));
+      else if(data?.sent&&data?.provider==='Zoho CPaaS') setMessage('Password setup link successfully handed to Zoho CPaaS for '+email+'. Ask the recruiter to check their inbox and spam folder.');
+      else setMessage('The server did not confirm email delivery. Please try again.');
+    } catch(err) {
+      setMessage('Password email request failed: '+(err?.message||'Unexpected network error.'));
+    } finally {setBusy(false);}
+  }
   const revokeAdmin=async(id)=>{if(!window.confirm("Revoke this recruiter's access immediately?"))return;const {data,error}=await supabase.functions.invoke('manage-admin-users',{body:{action:'revoke',user_id:id}});if(error||data?.error)setMessage(error?.message||data.error);else{setMessage('Recruiter access revoked.');await loadAdminUsers()}};
   const reactivateAdmin=async(id)=>{if(!window.confirm("Restore this recruiter's login access?"))return;const {data,error}=await supabase.functions.invoke('manage-admin-users',{body:{action:'reactivate',user_id:id}});if(error||data?.error)setMessage(error?.message||data.error);else{setMessage('Recruiter access restored. They can sign in again.');await loadAdminUsers()}};
   const loadBusinessData=useCallback(async()=>{if(!supabase)return;const [{data:c,error:ce},{data:e,error:ee}]=await Promise.all([supabase.from('candidates').select('id,full_name,email,phone,location,country,recruitment_area,experience,desired_role,resume_path,created_at,application_ref,application_status,status_updated_at').order('created_at',{ascending:false}),supabase.from('employer_enquiries').select('*').order('created_at',{ascending:false})]);if(ce||ee)setMessage((ce||ee).message);setCandidates(c||[]);setEnquiries(e||[]);},[]);

@@ -75,6 +75,101 @@ function App() {
   function go(id) { setActive(id); setMobileOpen(false); setNotice(''); const nextUrl = id === 'home' ? '/' : `/?section=${encodeURIComponent(id)}`; if (window.location.pathname + window.location.search !== nextUrl) window.history.pushState({}, '', nextUrl); window.scrollTo({ top:0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
   function secureHex(bytes=16) { const data=new Uint8Array(bytes); crypto.getRandomValues(data); return Array.from(data,b=>b.toString(16).padStart(2,'0')).join(''); }
   async function sha256Hex(value) { const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value)); return Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join(''); }
+  async function submitCandidate(e) {
+    e.preventDefault();
+    setNotice('');
+    setSubmissionReceipt(null);
+    if (!supabase) {
+      setNotice('Resume submission is temporarily unavailable. Please try again later or email info@techglovia.com.');
+      return;
+    }
+    if (!candidate.consent) {
+      setNotice('Please provide consent before submitting your resume.');
+      return;
+    }
+    if (!file) {
+      setNotice('Please choose a resume file to upload.');
+      return;
+    }
+    const allowedTypes = ['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
+    const extension = file.name.split('.').pop()?.toLowerCase();
+    if (!['pdf', 'doc', 'docx'].includes(extension) || (file.type && !allowedTypes.includes(file.type))) {
+      setNotice('Please upload your resume as a PDF, DOC or DOCX file.');
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      setNotice('Your resume must be 5 MB or smaller.');
+      return;
+    }
+
+    setCandidateBusy(true);
+    let uploadedPath = '';
+    try {
+      const accessCode = secureHex(16).toUpperCase();
+      const reference = `TG-${new Date().getFullYear()}-${secureHex(8).toUpperCase()}`;
+      const trackingHash = await sha256Hex(accessCode);
+      const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_').slice(-100) || 'resume';
+      uploadedPath = `submissions/${secureHex(16)}-${safeName}`;
+
+      const { error: uploadError } = await supabase.storage
+        .from('candidate-resumes')
+        .upload(uploadedPath, file, {
+          cacheControl: '3600',
+          upsert: false,
+          contentType: file.type || undefined
+        });
+      if (uploadError) throw uploadError;
+
+      const { error: insertError } = await supabase.from('candidates').insert({
+        full_name: candidate.full_name.trim(),
+        email: candidate.email.trim(),
+        phone: candidate.phone.trim(),
+        location: candidate.location.trim(),
+        country: candidate.country,
+        recruitment_area: candidate.area,
+        experience: candidate.experience.trim() || null,
+        desired_role: candidate.role.trim() || null,
+        work_authorization: candidate.work_authorization.trim() || null,
+        resume_path: uploadedPath,
+        consent_at: new Date().toISOString(),
+        application_ref: reference,
+        tracking_token_hash: trackingHash,
+        application_status: 'Received',
+        status_updated_at: new Date().toISOString()
+      });
+      if (insertError) throw insertError;
+
+      let emailSent = false;
+      try {
+        const { data, error } = await supabase.functions.invoke('send-candidate-receipt', {
+          body: { email: candidate.email.trim(), reference, accessCode }
+        });
+        emailSent = !error && data?.sent === true;
+      } catch {
+        // The application is already saved; the on-screen receipt remains available.
+      }
+
+      setSubmissionReceipt({ reference, accessCode, emailSent });
+      setNotice(emailSent
+        ? 'Your resume has been submitted successfully. A confirmation email has been sent.'
+        : 'Your resume has been submitted successfully. Please save the application reference and access code below; the confirmation email could not be sent.');
+      setCandidate({
+        full_name:'', email:'', phone:'', location:'', country:'Canada',
+        area:'IT', experience:'', role:'', work_authorization:'', consent:false
+      });
+      setFile(null);
+      e.currentTarget.reset();
+    } catch (error) {
+      if (uploadedPath) {
+        try { await supabase.storage.from('candidate-resumes').remove([uploadedPath]); } catch { /* Keep the original submission error. */ }
+      }
+      console.error('Candidate resume submission failed:', error);
+      setNotice('We could not submit your resume right now. Please check your details and try again, or contact info@techglovia.com.');
+    } finally {
+      setCandidateBusy(false);
+    }
+  }
+
   async function submitEmployer(e) {
     e.preventDefault(); setNotice('');
     if (!employer.consent) return setNotice('Please provide consent before submitting your enquiry.');

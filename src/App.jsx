@@ -77,6 +77,7 @@ function App() {
   async function sha256Hex(value) { const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value)); return Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join(''); }
   async function submitCandidate(e) {
     e.preventDefault();
+    const form = e.currentTarget;
     setNotice('');
     setSubmissionReceipt(null);
     if (!supabase) {
@@ -158,7 +159,7 @@ function App() {
         area:'IT', experience:'', role:'', work_authorization:'', consent:false
       });
       setFile(null);
-      e.currentTarget.reset();
+      form.reset();
     } catch (error) {
       if (uploadedPath) {
         try { await supabase.storage.from('candidate-resumes').remove([uploadedPath]); } catch { /* Keep the original submission error. */ }

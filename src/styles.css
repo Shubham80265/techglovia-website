@@ -1241,7 +1241,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  border-right:1px solid rgba(255,255,255,.08);box-shadow:12px 0 35px rgba(13,39,72,.08);z-index:5
 }
 .admin-sidebar .admin-wordmark{display:flex;align-items:center;justify-content:center;min-height:106px;margin:0 0 25px;padding:8px 4px;border-bottom:1px solid rgba(213,237,248,.13)}
-.admin-sidebar .admin-wordmark img{width:100%;max-width:222px;height:auto;max-height:85px;object-fit:contain;filter:brightness(0) invert(1);opacity:.96}
+.admin-sidebar .admin-wordmark{background:rgba(255,255,255,.97);border:1px solid rgba(255,255,255,.7);border-radius:12px;min-height:94px;padding:10px 12px;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.admin-sidebar .admin-wordmark img{display:block;width:100%;max-width:222px;height:auto;max-height:78px;object-fit:contain;object-position:center;filter:none;opacity:1}
 .admin-side-label{padding:0 13px;margin:0 0 8px;color:#7fa9c2;font-size:9px;font-weight:900;letter-spacing:2px}
 .admin-sidebar>button{
  display:flex;align-items:center;gap:12px;width:100%;min-height:45px;padding:0 13px;

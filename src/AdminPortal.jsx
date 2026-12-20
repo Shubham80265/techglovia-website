@@ -109,11 +109,24 @@ export default function AdminPortal() {
   const loadBusinessData=useCallback(async()=>{if(!supabase)return;const [{data:c,error:ce},{data:e,error:ee}]=await Promise.all([supabase.from('candidates').select('id,full_name,email,phone,location,country,recruitment_area,experience,desired_role,resume_path,created_at,application_ref,application_status,status_updated_at').order('created_at',{ascending:false}),supabase.from('employer_enquiries').select('*').order('created_at',{ascending:false})]);if(ce||ee)setMessage((ce||ee).message);setCandidates(c||[]);setEnquiries(e||[]);},[]);
   const [candidateCodes,setCandidateCodes]=useState({});
   async function manageCandidateCode(candidateId,action){
-    setBusy(true);setMessage('');
-    const {data,error}=await supabase.functions.invoke('manage-candidate-record',{body:{candidate_id:candidateId,action}});
-    if(error||data?.error)setMessage(await adminFunctionError(error,data));
-    else if(data?.access_code){setCandidateCodes(rows=>({...rows,[candidateId]:data.access_code}));if(action==='regenerate')setMessage('A new private access code was generated. The previous code is now invalid. Share this new code securely with the candidate.');}
-    setBusy(false);
+    setBusy(true);setMessage(action==='regenerate'?'Generating a new private access code…':'Retrieving the saved private access code…');
+    try {
+      const {data,error}=await supabase.functions.invoke('manage-candidate-record',{body:{candidate_id:candidateId,action}});
+      if(error||data?.error){
+        setMessage(await adminFunctionError(error,data));
+        return;
+      }
+      if(data?.access_code){
+        setCandidateCodes(rows=>({...rows,[candidateId]:data.access_code}));
+        setMessage(action==='regenerate'?'A new private access code was generated. The previous code is now invalid. Share this new code securely with the candidate.':'Saved private access code retrieved.');
+      } else {
+        setMessage('The server returned no access code. No code was displayed or confirmed as generated.');
+      }
+    } catch (err) {
+      setMessage('Request failed: '+(err?.message||'Unexpected network or browser error. Please check the connection and try again.'));
+    } finally {
+      setBusy(false);
+    }
   }
   async function deleteCandidate(c){
     const confirmation=window.prompt('This permanently deletes the candidate profile and stored resume. Enter the application reference to confirm:\\n'+(c.application_ref||'Legacy application'));

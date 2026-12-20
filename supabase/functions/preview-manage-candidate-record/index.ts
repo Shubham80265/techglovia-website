@@ -1,6 +1,8 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 const allowedOrigins = new Set([
-  "https://techglovia-website-kopkloiql-shubh-6c95.vercel.app"
+  "https://techglovia-website-kopkloiql-shubh-6c95.vercel.app",
+  "https://techglovia-website-jysqrjlxk-shubh-6c95.vercel.app",
+  "https://techglovia-website-git-recovery-restore-produ-2939d8-shubh-6c95.vercel.app"
 ]);
 const isAllowedOrigin = (origin: string) => allowedOrigins.has(origin) || /^https:\/\/techglovia-website-[a-z0-9-]+-shubh-6c95\\.vercel\\.app$/.test(origin);
 const corsFor = (origin: string) => ({

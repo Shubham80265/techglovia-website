@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /candidate-portal
+Sitemap: https://www.techglovia.com/sitemap.xml

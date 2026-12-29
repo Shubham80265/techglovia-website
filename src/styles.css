@@ -1584,7 +1584,7 @@ body {
 .contact-card span { color: #84919d; }
 .contact-card a,.contact-card b {
   color: #31495d;
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.55;
   overflow-wrap: anywhere;
 }

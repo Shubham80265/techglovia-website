@@ -1888,3 +1888,16 @@ body{color:var(--tg-slate);background:#fff}
 @media(prefers-reduced-motion:reduce){
   .hero-copy,.hero-visual,.hero:before,.hero-shape.one,.hero .eyebrow span{animation:none !important}
 }
+
+
+/* Contact details: keep email and phone typography identical to the other contact values */
+.contact-card a {
+  display: block;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.55;
+  letter-spacing: normal;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}

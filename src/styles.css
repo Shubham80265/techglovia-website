@@ -1523,3 +1523,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 @media(prefers-reduced-motion:reduce){
   .footer-immersive,.footer-immersive *{animation:none!important;transition:none!important}
 }
+
+/* Keep the India call and WhatsApp actions stacked in equal vertical space. */
+.footer-india-contact{display:grid;grid-template-rows:1fr 1fr;min-height:42px;max-width:190px;align-items:center}.footer-india-contact .footer-phone-line{display:flex;align-items:center;gap:6px}.footer-india-contact .footer-whatsapp-icon{display:flex;align-items:center;justify-content:flex-start;width:16px;height:100%;color:#e0ecf8;text-decoration:none}.footer-india-contact .footer-whatsapp-icon:hover{color:#72e6f2}

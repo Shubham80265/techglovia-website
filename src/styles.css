@@ -1498,21 +1498,25 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .footer-nav-column>button:hover svg,
 .footer-nav-column>a:hover svg{transform:none!important;color:#fff!important}
 .footer-immersive .footer-address>svg{color:#9eb6ca!important}
-.footer-social{
-  margin-top:19px!important;
-  padding:9px 13px!important;
-  border:1px solid rgba(205,220,234,.32)!important;
-  border-radius:6px!important;
+.footer-immersive .footer-contact .footer-social{
+  display:inline-flex!important;
+  align-self:flex-start!important;
+  width:max-content!important;
+  max-width:max-content!important;
+  margin-top:8px!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
   background:transparent!important;
   color:#e2eaf1!important;
   box-shadow:none!important;
   transform:none!important;
-  transition:background .18s ease,border-color .18s ease!important;
+  transition:color .18s ease!important;
 }
-.footer-social:after{display:none!important;animation:none!important}
-.footer-social:hover{
-  background:rgba(255,255,255,.07)!important;
-  border-color:rgba(220,233,244,.62)!important;
+.footer-immersive .footer-contact .footer-social:after{display:none!important;animation:none!important}
+.footer-immersive .footer-contact .footer-social:hover{
+  background:transparent!important;
+  border:0!important;
   color:#fff!important;
   transform:none!important;
 }
